@@ -1,0 +1,3585 @@
+/* =====================================
+   KOSTMARKET - DESAIN UTAMA
+   Warna cokelat, krem, dan emas
+===================================== */
+
+:root {
+    --brown: #633719;
+    --brown-dark: #452713;
+    --brown-light: #81502c;
+    --gold: #d99632;
+
+    --cream: #fbf5e9;
+    --paper: #fffdf8;
+    --background: #f8f5ef;
+
+    --ink: #2b211a;
+    --muted: #8b8178;
+    --line: #eee5d9;
+
+    --green: #27845b;
+    --red: #c54d43;
+
+    --shadow: 0 8px 28px rgba(81, 49, 23, 0.06);
+}
+
+/* Pengaturan dasar */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--background);
+    color: var(--ink);
+    font-family: Inter, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* Kartu umum */
+
+.card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+/* Tombol umum */
+
+.btn {
+    display: inline-block;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 9px;
+    background: var(--brown);
+    color: white;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    background: var(--brown-dark);
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: var(--brown-dark);
+}
+
+.btn-gold:hover {
+    background: #c58525;
+}
+
+/* Input umum */
+
+input,
+select,
+textarea {
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 11px;
+    background: white;
+    color: var(--ink);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(217, 150, 50, 0.12);
+}
+
+/* Tampilan perangkat kecil */
+
+@media (max-width: 700px) {
+    body {
+        font-size: 13px;
+    }
+}
+
+/* =====================================
+   LAYOUT UTAMA KOSTMARKET
+===================================== */
+
+.km-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* =====================================
+   SIDEBAR KOSTMARKET
+===================================== */
+
+
+.km-sidebar {
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+
+    height: 100vh;
+    height: 100dvh;
+
+    isolation: isolate;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    width: 290px;
+    min-width: 290px;
+    flex: 0 0 290px;
+
+    background: #593b27;
+    box-shadow: 5px 0 22px rgba(40, 25, 15, 0.15);
+}
+
+.km-sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.km-sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+}
+
+.km-sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* =====================================
+   ORNAMEN LINGKARAN SIDEBAR
+===================================== */
+
+.km-sidebar::before,
+.km-sidebar::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Lingkaran besar bagian atas */
+.km-sidebar::before {
+    width: 430px;
+    height: 430px;
+    top: 90px;
+    right: -230px;
+
+    background: rgba(255, 231, 200, 0.055);
+    border: 1px solid rgba(255, 231, 200, 0.12);
+}
+
+/* Lingkaran besar bagian bawah */
+.km-sidebar::after {
+    width: 350px;
+    height: 350px;
+    bottom: 20px;
+    left: -210px;
+
+    background: rgba(255, 231, 200, 0.045);
+    border: 1px solid rgba(255, 231, 200, 0.10);
+}
+
+
+/* =====================================
+   MENU SIDEBAR
+===================================== */
+
+.km-sidebar .nav-link,
+.km-sidebar a {
+    transition: all 0.3s ease;
+    border-radius: 10px;
+}
+
+/* Efek hover */
+.km-sidebar .nav-link:hover,
+.km-sidebar a:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateX(5px);
+}
+
+/* Menu aktif */
+.km-sidebar .nav-link.active {
+    background: rgba(255, 255, 255, 0.13);
+    box-shadow: 0 4px 12px rgba(25, 15, 8, 0.12);
+    border-radius: 10px;
+}
+
+
+/* =====================================
+   BRAND / LOGO KOSTMARKET
+===================================== */
+
+.km-sidebar-brand {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    position: relative;
+}
+
+/* Garis dekoratif */
+.km-sidebar-brand::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 25%;
+    width: 50%;
+    height: 1px;
+
+    background: linear-gradient(90deg,
+            transparent,
+            #d8ad78,
+            transparent);
+}
+
+
+/* =====================================
+   RESPONSIVE SIDEBAR
+===================================== */
+
+@media (max-width: 768px) {
+    .km-sidebar {
+        width: 290px;
+        min-width: 290px;
+        flex: 0 0 290px;
+    }
+}
+
+.km-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 8px 30px;
+}
+
+.km-brand-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gold);
+    border-radius: 12px;
+    font-size: 23px;
+}
+
+.km-brand h2 {
+    margin: 0;
+    font-size: 19px;
+    color: white;
+}
+
+.km-brand small {
+    color: #d7c3a9;
+    font-size: 11px;
+}
+
+.km-menu-label {
+    padding: 15px 10px 9px;
+    color: #c7ad91;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.km-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.km-nav a {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 13px;
+    box-sizing: border-box;
+
+    color: #eadccd;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 500;
+
+    background: transparent;
+    transition: color 0.3s ease;
+}
+
+/* KARTU KUNING */
+/* KARTU KUNING MENU AKTIF */
+.km-active-indicator {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 9px;
+    background: #EAC477;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Pastikan ikon dan teks di atas kartu */
+.km-nav a svg,
+.km-nav a>span:not(.km-active-indicator) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Warna menu aktif */
+.km-nav a.active {
+    color: #593b27 !important;
+    font-weight: 600;
+}
+
+/* MENU AKTIF */
+.km-nav a.active {
+    color: #593b27 !important;
+    font-weight: 600;
+}
+
+.km-nav a span {
+    width: 20px;
+    font-size: 18px;
+    text-align: center;
+}
+
+.km-nav a:hover {
+    background: rgba(255, 255, 255, 0.09);
+    color: white;
+}
+
+.km-nav a.active {
+    background: var(--gold);
+    color: var(--brown-dark);
+    font-weight: 700;
+}
+
+/* BAGIAN BAWAH SIDEBAR */
+
+.km-sidebar-bottom {
+    margin-top: auto;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.km-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 5px;
+}
+
+.km-avatar {
+    width: 37px;
+    height: 37px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gold);
+    color: var(--brown-dark);
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+.km-user strong {
+    display: block;
+    font-size: 12px;
+}
+
+.km-user small {
+    color: #d7c3a9;
+    font-size: 11px;
+}
+
+.km-logout {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    background: transparent;
+    color: white;
+    text-align: left;
+}
+
+.km-logout:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* AREA UTAMA */
+
+.km-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* TOPBAR */
+
+.km-topbar {
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 30px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+}
+
+.km-topbar h3 {
+    margin: 0;
+    color: var(--brown-dark);
+    font-size: 18px;
+}
+
+.km-topbar small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.km-topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--brown);
+    font-weight: 600;
+}
+
+/* KONTEN */
+
+.km-content {
+    flex: 1;
+    padding: 28px 30px;
+}
+
+.km-footer {
+    padding: 17px 30px;
+    color: var(--muted);
+    font-size: 11px;
+    border-top: 1px solid var(--line);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .km-sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .km-content {
+        padding: 20px;
+    }
+
+    .km-topbar {
+        padding: 15px 20px;
+    }
+}
+
+@media (max-width: 650px) {
+    .km-sidebar {
+        position: relative;
+        top: auto;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: auto;
+        overflow: visible;
+    }
+
+    .km-shell {
+        flex-direction: column;
+    }
+
+    .km-sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+    }
+
+    .km-sidebar-bottom {
+        margin-top: 20px;
+    }
+
+    .km-content {
+        padding: 16px;
+    }
+
+    .km-topbar {
+        padding: 14px 16px;
+    }
+}
+
+/* =====================================
+   DASHBOARD KOSTMARKET
+===================================== */
+
+.km-welcome {
+    position: relative;
+    overflow: hidden;
+    padding: 30px;
+    margin-bottom: 30px;
+    border: 1px solid #eee2d0;
+    border-radius: 17px;
+    background: linear-gradient(120deg, #fffdf8, #f4e8d4);
+    box-shadow: var(--shadow);
+}
+
+.km-welcome::after {
+    content: "🏡";
+    position: absolute;
+    right: 40px;
+    top: 20px;
+    font-size: 75px;
+    opacity: 0.15;
+}
+
+.km-welcome-tag {
+    display: inline-block;
+    padding: 6px 12px;
+    margin-bottom: 13px;
+    border-radius: 20px;
+    background: #f3e2c5;
+    color: var(--brown);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.km-welcome h1 {
+    margin: 0 0 10px;
+    color: var(--brown-dark);
+    font-size: 27px;
+}
+
+.km-welcome p {
+    max-width: 650px;
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.km-section-heading {
+    margin-bottom: 20px;
+}
+
+.km-section-heading h2 {
+    margin: 0 0 5px;
+    color: var(--brown-dark);
+    font-size: 21px;
+}
+
+.km-section-heading p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.km-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.km-menu-card {
+    display: block;
+    padding: 23px;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    background: var(--paper);
+    box-shadow: var(--shadow);
+    transition: 0.25s;
+}
+
+.km-menu-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+    box-shadow: 0 12px 25px rgba(81, 49, 23, 0.10);
+}
+
+.km-menu-icon {
+    width: 49px;
+    height: 49px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    border-radius: 13px;
+    font-size: 23px;
+}
+
+.icon-customer {
+    background: #e7eafa;
+}
+
+.icon-kamar {
+    background: #e8f0df;
+}
+
+.icon-fasilitas {
+    background: #f8edda;
+}
+
+.icon-user {
+    background: #eee7f5;
+}
+
+.icon-pemesanan {
+    background: #e4edf4;
+}
+
+.icon-pembayaran {
+    background: #f6e6e5;
+}
+
+.icon-review {
+    background: #f8edda;
+}
+
+.km-menu-card h3 {
+    margin: 0 0 8px;
+    color: var(--brown-dark);
+    font-size: 17px;
+}
+
+.km-menu-card p {
+    min-height: 48px;
+    margin: 0 0 15px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.km-menu-card span {
+    color: var(--brown);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+@media (max-width: 650px) {
+    .km-menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .km-welcome {
+        padding: 23px;
+    }
+
+    .km-welcome h1 {
+        font-size: 22px;
+    }
+
+    .km-welcome::after {
+        right: 12px;
+        top: 15px;
+        font-size: 48px;
+    }
+}
+
+/* =====================================
+   HALAMAN DATA CUSTOMER
+===================================== */
+
+.km-page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.km-page-heading h1 {
+    margin: 0 0 6px;
+    color: var(--brown-dark);
+    font-size: 25px;
+}
+
+.km-page-heading p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.km-table-card {
+    padding: 24px;
+}
+
+.km-table-heading {
+    margin-bottom: 20px;
+}
+
+.km-table-heading h3 {
+    margin: 0 0 5px;
+    color: var(--brown-dark);
+    font-size: 18px;
+}
+
+.km-table-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.km-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+.km-table th {
+    padding: 15px;
+    background: #f5ead8;
+    color: var(--brown);
+    text-align: left;
+    font-size: 13px;
+}
+
+.km-table td {
+    padding: 15px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 13px;
+}
+
+.km-table tbody tr:hover {
+    background: #fdf9f1;
+}
+
+.km-customer-name {
+    font-weight: 700;
+    color: var(--brown-dark) !important;
+}
+
+.km-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.km-actions form {
+    display: inline;
+}
+
+.km-edit-btn,
+.km-delete-btn {
+    display: inline-block;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.km-edit-btn {
+    background: #f4e5c9;
+    color: var(--brown);
+}
+
+.km-delete-btn {
+    background: #fbe5e1;
+    color: #b63f32;
+}
+
+.km-empty {
+    padding: 45px 15px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.km-empty div {
+    margin-bottom: 10px;
+    font-size: 35px;
+}
+
+.km-empty strong {
+    color: var(--brown);
+}
+
+.km-empty p {
+    margin: 5px 0 0;
+}
+
+.km-alert {
+    padding: 13px 16px;
+    margin-bottom: 18px;
+    border-radius: 9px;
+}
+
+.km-alert.success {
+    background: #e7f3e9;
+    color: #28633d;
+}
+
+.km-alert.error {
+    background: #fbe5e1;
+    color: #a6372c;
+}
+
+.km-alert ul {
+    padding-left: 20px;
+    margin-bottom: 0;
+}
+
+@media (max-width: 650px) {
+    .km-table-card {
+        padding: 16px;
+    }
+
+    .km-page-heading h1 {
+        font-size: 22px;
+    }
+}
+
+/* STATUS KAMAR DAN FASILITAS */
+
+.km-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #e7f1df;
+    color: #52743c;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.km-status.unavailable {
+    background: #fbe5e1;
+    color: #b63f32;
+}
+
+/* =====================================
+   DASHBOARD KOSTMARKET
+   Mengikuti desain index.html
+===================================== */
+
+.km-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.km-dashboard-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 24px;
+    background: linear-gradient(115deg, #fffdf8, #f8ecd9);
+    border: 1px solid #eee5d9;
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgba(81, 49, 23, .05);
+}
+
+.km-eyebrow {
+    color: #d99632;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.km-dashboard-welcome h1 {
+    color: #633719;
+    font-size: 27px;
+    margin: 6px 0;
+}
+
+.km-dashboard-welcome p {
+    color: #8b8178;
+    margin: 0;
+}
+
+.km-add-button {
+    display: inline-block;
+    padding: 11px 16px;
+    background: #633719;
+    color: white;
+    text-decoration: none;
+    border-radius: 9px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.km-add-button:hover {
+    background: #492713;
+}
+
+.km-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.km-stat-card,
+.km-dashboard-panel {
+    background: #fffdf8;
+    border: 1px solid #eee5d9;
+    border-radius: 15px;
+    box-shadow: 0 8px 28px rgba(81, 49, 23, .05);
+}
+
+.km-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+}
+
+.km-stat-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #f8ecd9;
+    color: #81502c;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.km-stat-card small {
+    display: block;
+    color: #8b8178;
+}
+
+.km-stat-card strong {
+    display: inline-block;
+    color: #2b211a;
+    font-size: 23px;
+}
+
+.km-stat-card em {
+    color: #27845b;
+    font-size: 11px;
+    font-style: normal;
+    margin-left: 5px;
+}
+
+.km-stat-card .km-income {
+    font-size: 20px;
+}
+
+.km-dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 16px;
+}
+
+.km-dashboard-panel {
+    padding: 20px;
+    min-width: 0;
+}
+
+.km-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.km-panel-heading h3 {
+    margin: 0;
+    color: #2b211a;
+    font-size: 15px;
+}
+
+.km-panel-heading select {
+    padding: 8px 10px;
+    border: 1px solid #eee5d9;
+    border-radius: 9px;
+    background: white;
+    color: #633719;
+}
+
+.km-panel-heading a {
+    color: #81502c;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.km-chart-bar {
+    flex: 1;
+    min-width: 5px;
+    position: relative;
+    border-radius: 7px 7px 2px 2px;
+    background: linear-gradient(180deg, #dfa34b, #80502d);
+}
+
+.km-chart-bar span {
+    position: absolute;
+    bottom: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #8b8178;
+    font-size: 10px;
+}
+
+.km-chart-note {
+    color: #8b8178;
+    font-size: 11px;
+    margin: 22px 0 0;
+}
+
+.km-activity-list {
+    display: grid;
+}
+
+.km-activity {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee5d9;
+}
+
+.km-activity:last-child {
+    border-bottom: 0;
+}
+
+.km-activity strong {
+    display: block;
+    color: #2b211a;
+    font-size: 13px;
+}
+
+.km-activity small {
+    display: block;
+    color: #8b8178;
+    font-size: 11px;
+}
+
+.km-pill {
+    padding: 5px 10px;
+    border-radius: 30px;
+    background: #e8f5ee;
+    color: #27845b;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.km-pill.warning {
+    background: #fff2dc;
+    color: #a56612;
+}
+
+.km-room-status {
+    margin-top: 0;
+}
+
+.km-room-status-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.km-room-status-grid small {
+    color: #8b8178;
+    display: block;
+}
+
+.km-room-status-grid strong {
+    display: block;
+    font-size: 25px;
+    color: #2b211a;
+    margin-top: 4px;
+}
+
+.km-room-status-grid .available {
+    color: #27845b;
+}
+
+.km-room-status-grid .booked {
+    color: #b67a24;
+}
+
+.km-room-status-grid .repair {
+    color: #c54d43;
+}
+
+@media (max-width: 1000px) {
+    .km-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .km-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .km-dashboard-welcome {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .km-dashboard-welcome h1 {
+        font-size: 23px;
+    }
+
+    .km-stats {
+        gap: 9px;
+    }
+
+    .km-stat-card {
+        padding: 12px;
+        gap: 9px;
+    }
+
+    .km-stat-card strong {
+        font-size: 19px;
+    }
+
+    .km-stat-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .km-room-status-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .km-dashboard-panel {
+        padding: 15px;
+    }
+
+    .km-chart {
+        gap: 6px;
+    }
+}
+
+/* =========================================
+   DASHBOARD KOSTMARKET
+   Mengikuti desain index.html
+========================================= */
+
+.km-dashboard-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 28px 26px;
+    margin-bottom: 22px;
+    background: linear-gradient(110deg, #fffdf8, #f8ecd8);
+    border: 1px solid #f0e5d4;
+    border-radius: 17px;
+}
+
+.km-dashboard-label {
+    color: #c48b2d;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.km-dashboard-welcome h1 {
+    margin: 12px 0 9px;
+    color: #59351b;
+    font-size: 28px;
+}
+
+.km-dashboard-welcome p {
+    margin: 0;
+    color: #8b8178;
+    font-size: 14px;
+}
+
+.km-add-button {
+    display: inline-block;
+    padding: 14px 21px;
+    border-radius: 10px;
+    background: #603819;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.km-add-button:hover {
+    background: #825025;
+    color: #fff;
+}
+
+
+/* KARTU STATISTIK */
+
+.km-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.km-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-height: 95px;
+    padding: 19px;
+    background: #fffefa;
+    border: 1px solid #eee7dd;
+    border-radius: 16px;
+}
+
+.km-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    background: #f8ecd9;
+    color: #76502d;
+    font-size: 25px;
+}
+
+.km-stat-icon.km-rupiah {
+    font-weight: 800;
+    font-size: 20px;
+}
+
+.km-stat-card span {
+    display: block;
+    color: #8b8178;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.km-stat-card h2 {
+    margin: 0;
+    color: #29231e;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.km-stat-card h2 small {
+    font-size: 14px;
+}
+
+
+/* PANEL GRAFIK DAN AKTIVITAS */
+
+.km-dashboard-columns {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 17px;
+    margin-bottom: 22px;
+}
+
+.km-dashboard-panel {
+    padding: 21px;
+    background: #fffefa;
+    border: 1px solid #eee7dd;
+    border-radius: 16px;
+}
+
+.km-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.km-panel-heading h3 {
+    margin: 0;
+    color: #302820;
+    font-size: 16px;
+}
+
+.km-panel-heading a {
+    color: #79502a;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.km-panel-heading>span {
+    color: #79502a;
+    background: #fffaf1;
+    border: 1px solid #f1e5d2;
+    border-radius: 9px;
+    padding: 9px 12px;
+    font-size: 12px;
+}
+
+
+/* GRAFIK BATANG */
+
+
+.km-chart-bar-area {
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    height: 100%;
+}
+
+.km-chart-bar {
+    width: 100%;
+    min-height: 2px;
+    background: linear-gradient(180deg, #e4aa4c, #96602d);
+    border-radius: 8px 8px 2px 2px;
+    transition: opacity .2s ease;
+}
+
+.km-chart-bar:hover {
+    opacity: .75;
+}
+
+.km-chart-column>span {
+    padding-top: 9px;
+    color: #8b8178;
+    font-size: 11px;
+}
+
+.km-chart-note {
+    margin: 24px 0 0;
+    color: #938a80;
+    font-size: 11px;
+}
+
+
+/* AKTIVITAS TERBARU */
+
+.km-activity-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.km-activity-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #eee7dd;
+}
+
+.km-activity-item:last-child {
+    border-bottom: none;
+}
+
+.km-activity-item strong {
+    color: #302820;
+    font-size: 13px;
+}
+
+.km-activity-item p {
+    margin: 5px 0 0;
+    color: #948a80;
+    font-size: 11px;
+}
+
+.km-activity-status {
+    padding: 7px 10px;
+    border-radius: 20px;
+    background: #f8efd9;
+    color: #946321;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+
+/* STATUS KAMAR */
+
+.km-room-panel {
+    margin-bottom: 22px;
+}
+
+.km-room-status-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.km-room-status-card {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 17px;
+    background: #fcf8f1;
+    border: 1px solid #f0e6d8;
+    border-radius: 12px;
+}
+
+.km-room-status-card span {
+    color: #887b6d;
+    font-size: 12px;
+}
+
+.km-room-status-card strong {
+    color: #603819;
+    font-size: 25px;
+}
+
+.km-room-status-card small {
+    color: #9b9085;
+    font-size: 11px;
+}
+
+.km-dashboard-empty {
+    padding: 25px 10px;
+    color: #948a80;
+    text-align: center;
+    font-size: 13px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .km-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .km-dashboard-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .km-dashboard-welcome {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .km-dashboard-welcome h1 {
+        font-size: 22px;
+    }
+
+    .km-stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .km-chart {
+        gap: 5px;
+    }
+
+    .km-chart-column>span {
+        font-size: 9px;
+    }
+
+    .km-room-status-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .km-activity-item {
+        align-items: flex-start;
+    }
+}
+
+/* =====================================
+   HALAMAN DATA CUSTOMER
+===================================== */
+
+.km-page-label {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #c58b2a;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.km-customer-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.km-customer-search {
+    width: 100%;
+    max-width: 420px;
+    min-height: 46px;
+    padding: 0 16px;
+    border: 1px solid #e8dfd0;
+    border-radius: 10px;
+    background: #fff;
+    color: #4b2b17;
+    font-size: 14px;
+    outline: none;
+}
+
+.km-customer-search:focus {
+    border-color: #c58b2a;
+    box-shadow: 0 0 0 3px rgba(197, 139, 42, 0.12);
+}
+
+.km-export-btn {
+    min-height: 46px;
+    padding: 0 20px;
+    border: 1px solid #e8dfd0;
+    border-radius: 10px;
+    background: #fffaf0;
+    color: #69401f;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.km-export-btn:hover {
+    background: #e9a12e;
+    color: #fff;
+    border-color: #e9a12e;
+}
+
+.km-table-card {
+    padding: 24px;
+    margin-bottom: 24px;
+    background: #fff;
+    border: 1px solid #eee6d9;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(75, 43, 23, 0.05);
+}
+
+.km-table-heading {
+    margin-bottom: 20px;
+}
+
+.km-table-heading h3 {
+    margin: 0 0 7px;
+    color: #4b2b17;
+    font-size: 19px;
+}
+
+.km-table-heading p {
+    margin: 0;
+    color: #8a8178;
+    font-size: 13px;
+}
+
+.km-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.km-table th {
+    padding: 16px 14px;
+    background: #f7ead5;
+    color: #69401f;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.km-table td {
+    padding: 16px 14px;
+    border-bottom: 1px solid #eee8df;
+    color: #51483f;
+    font-size: 13px;
+}
+
+.km-table tbody tr:hover {
+    background: #fffaf2;
+}
+
+@media (max-width: 768px) {
+    .km-customer-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .km-customer-search {
+        max-width: 100%;
+    }
+
+    .km-export-btn {
+        width: 100%;
+    }
+
+    .km-table-card {
+        padding: 14px;
+    }
+
+    .table-wrap {
+        overflow-x: auto;
+    }
+}
+
+/* =====================================
+   FORM TAMBAH DAN EDIT CUSTOMER
+===================================== */
+
+.km-form-card {
+    max-width: 850px;
+    padding: 30px;
+    margin-bottom: 30px;
+    background: #fff;
+    border: 1px solid #eee6d9;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(75, 43, 23, 0.05);
+}
+
+.km-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 22px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #eee8df;
+}
+
+.km-form-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #f8ecd8;
+    font-size: 22px;
+}
+
+.km-form-heading h3 {
+    margin: 0 0 6px;
+    color: #4b2b17;
+    font-size: 19px;
+}
+
+.km-form-heading p {
+    margin: 0;
+    color: #8a8178;
+    font-size: 13px;
+}
+
+.km-form-group {
+    margin-bottom: 21px;
+}
+
+.km-form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #4b2b17;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.km-form-group input,
+.km-form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #e5ddcf;
+    border-radius: 9px;
+    background: #fffdf9;
+    color: #4b2b17;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.km-form-group input {
+    min-height: 46px;
+}
+
+.km-form-group textarea {
+    min-height: 115px;
+    resize: vertical;
+}
+
+.km-form-group input:focus,
+.km-form-group textarea:focus {
+    border-color: #c58b2a;
+    box-shadow: 0 0 0 3px rgba(197, 139, 42, 0.12);
+}
+
+.km-field-error {
+    display: block;
+    margin-top: 7px;
+    color: #c0392b;
+    font-size: 12px;
+}
+
+.km-form-divider {
+    height: 1px;
+    margin: 28px 0 22px;
+    background: #eee8df;
+}
+
+.km-form-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.km-save-btn,
+.km-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 22px;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.km-save-btn {
+    background: #603817;
+    color: #fff;
+}
+
+.km-save-btn:hover {
+    background: #472810;
+}
+
+.km-back-btn {
+    background: #f7ead5;
+    color: #69401f;
+}
+
+.km-back-btn:hover {
+    background: #efdfc4;
+}
+
+@media (max-width: 600px) {
+    .km-form-card {
+        padding: 20px;
+    }
+
+    .km-form-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .km-save-btn,
+    .km-back-btn {
+        width: 100%;
+    }
+}
+
+/* =====================================
+   KATALOG KAMAR KOSTMARKET
+===================================== */
+
+.km-catalog-hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 270px;
+    display: flex;
+    align-items: center;
+    padding: 42px;
+    margin-bottom: 35px;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #472810, #79502c);
+    color: #fff;
+}
+
+.km-catalog-hero-content {
+    max-width: 580px;
+}
+
+.km-catalog-hero-content>span,
+.km-catalog-intro span {
+    color: #e9b85f;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.km-catalog-hero h1 {
+    margin: 13px 0;
+    font-size: 34px;
+    line-height: 1.3;
+    color: #fff;
+}
+
+.km-catalog-hero p {
+    max-width: 480px;
+    margin-bottom: 24px;
+    color: #f1e5d5;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.km-catalog-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    border-radius: 9px;
+    background: #e9ad45;
+    color: #472810;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.km-catalog-button:hover {
+    background: #f5c66f;
+    transform: translateY(-2px);
+}
+
+.km-catalog-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.km-catalog-intro h2 {
+    margin: 7px 0;
+    color: #4b2b17;
+    font-size: 25px;
+}
+
+.km-catalog-intro p {
+    margin: 0;
+    color: #8a8178;
+    font-size: 13px;
+}
+
+.km-catalog-count {
+    padding: 10px 16px;
+    border: 1px solid #eadcc6;
+    border-radius: 30px;
+    background: #fffaf1;
+    color: #69401f;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.km-catalog-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 35px;
+}
+
+.km-room-card {
+    overflow: hidden;
+    border: 1px solid #eee6d9;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(75, 43, 23, 0.05);
+    transition: 0.2s;
+}
+
+.km-room-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(75, 43, 23, 0.10);
+}
+
+.km-room-image {
+    position: relative;
+    min-height: 175px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ead8bd, #f8eddd);
+}
+
+.km-room-number {
+    position: absolute;
+    top: 13px;
+    left: 13px;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #fff;
+    color: #69401f;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.km-room-symbol {
+    font-size: 65px;
+}
+
+.km-room-status {
+    position: absolute;
+    right: 13px;
+    bottom: 13px;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.km-room-status.available {
+    background: #e1f2e5;
+    color: #26733b;
+}
+
+.km-room-status.unavailable {
+    background: #f9e4df;
+    color: #a33e2d;
+}
+
+.km-room-content {
+    padding: 20px;
+}
+
+.km-room-type {
+    color: #b27a28;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.km-room-content h3 {
+    margin: 8px 0;
+    color: #4b2b17;
+    font-size: 18px;
+}
+
+.km-room-description {
+    min-height: 40px;
+    color: #8a8178;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.km-room-price {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    padding-top: 14px;
+    margin-top: 14px;
+    border-top: 1px solid #eee8df;
+}
+
+.km-room-price strong {
+    color: #69401f;
+    font-size: 19px;
+}
+
+.km-room-price span {
+    color: #92877a;
+    font-size: 12px;
+}
+
+.km-catalog-empty {
+    grid-column: 1 / -1;
+    padding: 55px 20px;
+    border: 1px dashed #ddc9aa;
+    border-radius: 15px;
+    background: #fffdf9;
+    text-align: center;
+}
+
+.km-catalog-empty>div {
+    margin-bottom: 12px;
+    font-size: 45px;
+}
+
+.km-catalog-empty h3 {
+    margin-bottom: 8px;
+    color: #4b2b17;
+}
+
+.km-catalog-empty p {
+    margin-bottom: 20px;
+    color: #8a8178;
+    font-size: 13px;
+}
+
+@media (max-width: 1000px) {
+    .km-catalog-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .km-catalog-hero {
+        min-height: 240px;
+        padding: 25px;
+    }
+
+    .km-catalog-hero h1 {
+        font-size: 26px;
+    }
+
+    .km-catalog-list {
+        grid-template-columns: 1fr;
+    }
+
+    .km-catalog-intro {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* =================================
+   DATA PEMBAYARAN
+================================= */
+
+.km-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.km-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.km-table thead {
+    background: #f5eee4;
+}
+
+.km-table th {
+    padding: 15px 12px;
+    color: #5b4030;
+    font-size: 13px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.km-table td {
+    padding: 15px 12px;
+    color: #655448;
+    border-bottom: 1px solid #eee5da;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.km-table tbody tr:hover {
+    background: #fcf9f5;
+}
+
+.km-payment-status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #f3e7d3;
+    color: #81551f;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.km-table-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.km-table-actions a,
+.km-table-actions button {
+    display: inline-block;
+    padding: 7px 10px;
+    border: none;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.km-action-detail {
+    background: #eee5d9;
+    color: #68472e;
+}
+
+.km-action-edit {
+    background: #e8edf5;
+    color: #36577d;
+}
+
+.km-action-delete {
+    background: #f8e6e2;
+    color: #a13e32;
+}
+
+.km-table-empty {
+    text-align: center;
+    padding: 30px !important;
+    color: #897968 !important;
+}
+
+
+/* =====================================
+   KATALOG INTERAKTIF KOSTMARKET
+===================================== */
+
+.km-filter-panel {
+    padding: 20px;
+    margin-bottom: 25px;
+    background: #fffdf9;
+    border: 1px solid #eee4d7;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(80, 53, 25, .05);
+}
+
+.km-search-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    margin-bottom: 15px;
+    background: #f8f3eb;
+    border: 1px solid #eee2d1;
+    border-radius: 10px;
+}
+
+.km-search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #4b2b17;
+    font-size: 13px;
+}
+
+.km-filter-group {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.km-filter-group select {
+    flex: 1;
+    min-width: 150px;
+    padding: 12px;
+    border: 1px solid #eadfce;
+    border-radius: 9px;
+    background: #fff;
+    color: #65452e;
+    outline: none;
+    cursor: pointer;
+}
+
+.km-filter-group button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 9px;
+    background: #69401f;
+    color: white;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.km-filter-group button:hover {
+    background: #a16d32;
+    transform: translateY(-2px);
+}
+
+.km-detail-button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 17px;
+    border: 1px solid #d8bd96;
+    border-radius: 9px;
+    background: #f8f0e4;
+    color: #69401f;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.km-detail-button:hover {
+    background: #69401f;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* MODAL DETAIL */
+
+.km-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(35, 24, 15, .55);
+    backdrop-filter: blur(4px);
+}
+
+.km-modal-overlay.active {
+    display: flex;
+    animation: kmFade .25s ease;
+}
+
+.km-modal {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    padding: 30px;
+    border-radius: 18px;
+    background: #fffdf9;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, .18);
+    animation: kmModalIn .3s ease;
+}
+
+.km-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 17px;
+    border: none;
+    background: none;
+    color: #76583e;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.km-modal-label {
+    color: #b27a28;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.km-modal h2 {
+    margin: 12px 0 20px;
+    color: #4b2b17;
+}
+
+.km-modal-info {
+    margin-bottom: 22px;
+    color: #76685b;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.km-modal-info p {
+    margin-bottom: 9px;
+}
+
+@keyframes kmFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes kmModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 650px) {
+    .km-filter-group {
+        flex-direction: column;
+    }
+
+    .km-filter-group select,
+    .km-filter-group button {
+        width: 100%;
+    }
+
+    .km-modal {
+        padding: 25px 20px;
+    }
+}
+
+.km-room-image {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #f2eadc;
+}
+
+.km-room-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.km-room-symbol {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+}
+
+
+/* GALERI FOTO DETAIL KAMAR */
+.km-detail-gallery {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    margin: 18px 0;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #eadfce;
+}
+
+.km-detail-gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.km-detail-photo-empty {
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    font-size: 75px;
+}
+
+.km-detail-gallery button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .9);
+    color: #59351d;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+#fotoSebelumnya {
+    left: 12px;
+}
+
+#fotoBerikutnya {
+    right: 12px;
+}
+
+#nomorFoto {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: rgba(0, 0, 0, .65);
+    color: white;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .km-detail-gallery {
+        height: 210px;
+    }
+}
+
+
+/* PERBAIKAN FOTO KARTU KAMAR */
+.km-room-card {
+    overflow: hidden;
+    width: 100%;
+    min-width: 0;
+}
+
+.km-room-image {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 230px;
+    overflow: hidden;
+    border-radius: 14px 14px 0 0;
+    background: #eadfce;
+}
+
+.km-room-image .km-room-photo {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.km-room-image-caption {
+    position: absolute;
+    right: 15px;
+    bottom: 15px;
+    z-index: 2;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.85);
+    color: #59351d;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.km-room-number,
+.km-room-status {
+    position: absolute;
+    z-index: 3;
+}
+
+.km-room-content {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+}
+
+
+/* GRID KATALOG KAMAR */
+.km-catalog-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 22px;
+    align-items: start;
+}
+
+@media (max-width: 650px) {
+
+    /* GRID KATALOG KAMAR - UKURAN COMPACT */
+    .km-catalog-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 420px));
+        gap: 22px;
+        align-items: start;
+    }
+
+    /* UKURAN KARTU */
+    .km-room-card {
+        width: 100%;
+        max-width: 420px;
+        overflow: hidden;
+    }
+
+    /* UKURAN FOTO */
+    .km-room-image {
+        height: 200px;
+        width: 100%;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .km-room-image .km-room-photo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    @media (max-width: 650px) {
+        .km-catalog-list {
+            grid-template-columns: 1fr;
+        }
+
+        .km-room-card {
+            max-width: 100%;
+        }
+    }
+}
+
+
+/* PAKSA UKURAN KARTU KATALOG MENJADI COMPACT */
+.km-catalog-list {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, 320px) !important;
+    justify-content: start !important;
+    gap: 22px !important;
+    width: 100%;
+}
+
+.km-catalog-list .km-room-card {
+    width: 320px !important;
+    max-width: 320px !important;
+    min-width: 0 !important;
+    grid-column: auto !important;
+    box-sizing: border-box !important;
+}
+
+.km-catalog-list .km-room-image {
+    width: 100% !important;
+    height: 190px !important;
+}
+
+.km-catalog-list .km-room-content {
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 380px) {
+    .km-catalog-list {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .km-catalog-list .km-room-card {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+
+/* FOTO KAMAR PADA HALAMAN EDIT */
+.km-existing-photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 180px));
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.km-existing-photo {
+    padding: 10px;
+    border: 1px solid #eadcc9;
+    border-radius: 12px;
+    background: #fffaf3;
+}
+
+.km-existing-photo img {
+    width: 100%;
+    height: 125px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+.km-delete-photo {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 10px;
+    color: #a33b2e;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+
+/* ANIMASI TRANSISI GALERI FOTO */
+.km-detail-gallery img {
+    opacity: 1;
+    transform: scale(1);
+    transition:
+        opacity 0.4s ease-in-out,
+        transform 0.5s ease-in-out;
+}
+
+.km-detail-gallery img.fade-out {
+    opacity: 0;
+    transform: scale(1.04);
+}
+
+.km-detail-gallery img.fade-in {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* ANIMASI TOMBOL SLIDE */
+.km-detail-gallery button {
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease,
+        opacity 0.25s ease;
+}
+
+.km-detail-gallery button:hover {
+    transform: translateY(-50%) scale(1.12);
+    background: #d99632;
+}
+
+
+/* TRANSISI SLIDE FOTO KOSTMARKET */
+.km-detail-gallery {
+    overflow: hidden;
+}
+
+.km-detail-gallery #detailFoto {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 450ms ease, transform 600ms ease;
+    will-change: opacity, transform;
+}
+
+.km-detail-gallery #detailFoto.slide-hidden {
+    opacity: 0;
+    transform: scale(1.035);
+}
+
+
+/* =================================
+   TOMBOL LIHAT DETAIL KOSTMARKET
+================================= */
+
+.km-room-actions {
+    display: flex;
+    width: 100%;
+    margin-top: 18px;
+}
+
+.km-room-detail {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 13px 20px;
+
+    border: 1px solid #76502f;
+    border-radius: 12px;
+
+    background: linear-gradient(135deg, #76502f, #51351f);
+    color: #fffaf2;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 12px rgba(81, 53, 31, 0.13);
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.km-room-detail:hover {
+    background: linear-gradient(135deg, #a77942, #76502f);
+    border-color: #a77942;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(81, 53, 31, 0.22);
+}
+
+.km-room-detail:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+.km-room-detail::after {
+    content: "↗";
+    display: inline-block;
+    font-size: 17px;
+    transition: transform 0.3s ease;
+}
+
+.km-room-detail:hover::after {
+    transform: translate(4px, -3px);
+}
+
+.km-room-detail:focus-visible {
+    outline: 3px solid rgba(167, 121, 66, 0.35);
+    outline-offset: 3px;
+}
+
+
+/* BRAND SIDEBAR */
+.km-sidebar-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+    padding: 25px 15px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.km-sidebar-logo {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    margin-bottom: 5px;
+}
+
+.km-sidebar-brand-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.km-sidebar-brand-text h2 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+.km-sidebar-brand-text span {
+    color: #e6d6c3;
+    font-size: 10px;
+    font-weight: 400;
+}
+
+/* =====================================
+   GLOBAL FONT - POPPINS
+===================================== */
+
+html,
+body,
+button,
+input,
+textarea,
+select,
+option,
+table,
+.nav-link,
+.modal,
+.dropdown-menu {
+    font-family: 'Poppins', sans-serif !important;
+}
+
+/* Pengaturan ketebalan judul */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 600;
+}
+
+/* Pengaturan teks umum */
+p,
+span,
+label,
+a,
+li {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* =====================================
+   PAGE TRANSITION KOSTMARKET
+===================================== */
+
+/* Animasi keluar */
+@keyframes km-page-out {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+}
+
+/* Animasi masuk */
+@keyframes km-page-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation: none !important;
+    }
+}
+
+/* =====================================
+   KOSTMARKET PAGE TRANSITION
+===================================== */
+
+.km-content {
+    animation: km-content-enter 0.45s ease both;
+}
+
+@keyframes km-content-enter {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mengurangi animasi jika diminta oleh sistem */
+@media (prefers-reduced-motion: reduce) {
+    .km-content {
+        animation: none !important;
+    }
+}
+
+/* Ukuran ikon SVG sidebar */
+.km-nav a svg {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    flex-shrink: 0;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    transition: all 0.3s ease;
+}
+
+/* Jarak ikon dengan teks */
+.km-nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Ketebalan teks menu sidebar */
+.km-nav a {
+    font-weight: 500;
+    letter-spacing: 0.1px;
+}
+
+/* Menu yang sedang aktif */
+.km-nav a.active {
+    font-weight: 600;
+}
+
+/* Label kategori menu */
+.km-menu-label {
+    font-weight: 600;
+    letter-spacing: 0.8px;
+}
+
+/* =====================================
+   SMOOTH ACTIVE SIDEBAR INDICATOR
+===================================== */
+
+@view-transition {
+    navigation: auto;
+}
+
+/* Menu sidebar */
+.km-nav a {
+    position: relative;
+    isolation: isolate;
+    z-index: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 10px;
+    background: transparent;
+    transition: color 0.3s ease;
+}
+
+/* TRANSISI PINDAH MENU SIDEBAR */
+
+@view-transition {
+    navigation: auto;
+}
+
+/* Link menu */
+.km-nav a {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 10px;
+    background: transparent !important;
+    transition: color 0.3s ease;
+}
+
+/* Teks dan ikon menu aktif */
+.km-nav a.active {
+    color: #593b27;
+    font-weight: 600;
+}
+
+/* Kartu kuning */
+.km-active-indicator {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 10px;
+    background: #EAC477;
+    view-transition-name: km-menu-card;
+}
+
+/* Durasi perpindahan */
+::view-transition-group(km-menu-card) {
+    animation-duration: 700ms;
+    animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Hindari animasi tambahan */
+::view-transition-old(km-menu-card),
+::view-transition-new(km-menu-card) {
+    animation: none;
+}
+
+/* SIDEBAR ACTIVE MENU */
+
+.km-nav a {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 10px;
+    background: transparent;
+    color: #fff;
+    transition: color 0.3s ease;
+}
+
+/* MENU AKTIF */
+.km-nav a.active {
+    color: #593b27 !important;
+    font-weight: 600;
+    background: transparent !important;
+}
+
+/* KARTU KUNING */
+.km-active-indicator {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 10px;
+    background: #EAC477;
+}
+
+/* JAGA POSISI IKON DAN TEKS */
+.km-nav a svg,
+.km-nav a span:not(.km-active-indicator) {
+    position: relative;
+    z-index: 1;
+}
+
+/* MEMPERBAIKI UKURAN KARTU KUNING */
+
+.km-nav a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 12px 16px;
+    box-sizing: border-box;
+}
+
+.km-active-indicator {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    background: #EAC477;
+    z-index: -1;
+}
+
+
+/* NAVIGASI SIDEBAR */
+.km-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.km-nav a {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 13px;
+    box-sizing: border-box;
+
+    color: #eadccd;
+    background: transparent;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+
+    transition: color 0.3s ease;
+}
+
+/* SVG ICON */
+.km-nav a svg {
+    width: 19px;
+    height: 19px;
+    min-width: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    position: relative;
+    z-index: 1;
+}
+
+/* TEKS MENU */
+.km-nav a>span:not(.km-active-indicator) {
+    position: relative;
+    z-index: 1;
+}
+
+/* KARTU KUNING */
+.km-active-indicator {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: block;
+    border-radius: 9px;
+    background: #EAC477;
+}
+
+/* MENU AKTIF */
+.km-nav a.active {
+    color: #593b27 !important;
+    font-weight: 600;
+}
+
+/* HOVER */
+.km-nav a:not(.active):hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.10);
+}
+
+/* MENU SIDEBAR AKTIF */
+.sidebar-menu a.active {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 20px;
+
+    background: linear-gradient(90deg,
+            #f2c66d,
+            #e9b957);
+
+    color: #5b3923;
+    border-radius: 12px;
+}
+
+/* Hilangkan indikator kuning kecil */
+.sidebar-menu a.active::before {
+    display: none;
+}
+
+/* Warna ikon dan teks */
+.sidebar-menu a.active i,
+.sidebar-menu a.active span {
+    color: #5b3923;
+}
+
+
+/* =====================================
+   FIX WARNA MENU SIDEBAR AKTIF
+===================================== */
+
+.km-nav a.active {
+    position: relative;
+    width: 100%;
+    min-height: 46px;
+    box-sizing: border-box;
+
+    background: #EAC477 !important;
+    color: #593b27 !important;
+
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* Hilangkan indikator kuning lama */
+.km-nav a.active .km-active-indicator {
+    display: none !important;
+}
+
+/* Pastikan ikon dan tulisan terlihat */
+.km-nav a.active svg,
+.km-nav a.active span {
+    color: #593b27 !important;
+    position: relative;
+    z-index: 1;
+}
+
+/* Hover menu yang tidak aktif */
+.km-nav a:not(.active):hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border-radius: 10px;
+}
+
+.km-nav {
+    position: relative;
+}
+
+.km-nav-indicator {
+    position: absolute;
+    left: 0;
+    width: calc(100% - 10px);
+    background: #EAC477;
+    border-radius: 9px;
+    z-index: 0;
+    pointer-events: none;
+
+    transition:
+        top 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.km-nav a {
+    position: relative;
+    z-index: 1;
+    background: transparent !important;
+}
+
+.km-nav a.active {
+    color: #593b27 !important;
+}
+
+.km-nav a.active svg,
+.km-nav a.active span {
+    color: #593b27 !important;
+}
+
+
+
+.km-chart {
+    height: 220px;
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    padding: 18px 4px 25px;
+    box-sizing: border-box;
+    border-bottom: 1px solid #eee5d9;
+    background: repeating-linear-gradient(to bottom,
+            transparent 0,
+            transparent 48px,
+            #f0e9df 49px);
+}
+
+.km-chart-column {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.km-chart-bar {
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 5px;
+    border-radius: 7px 7px 2px 2px;
+    background: linear-gradient(180deg,
+            #dfa34b,
+            #80502d);
+    transition: height 0.4s ease;
+}
+
+
+/* GLOBAL SVG ICON */
+
+.km-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: middle;
+    color: currentColor;
+    transition: color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.km-icon:hover {
+    color: #b88950;
+}
+
+
+/* =====================================
+   COLLAPSIBLE SIDEBAR KOSTMARKET
+===================================== */
+
+/* Animasi sidebar */
+.km-sidebar {
+    width: 290px;
+    min-width: 290px;
+    flex: 0 0 290px;
+
+    transition:
+        width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        min-width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        flex-basis 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* Sidebar mengecil */
+.km-shell.sidebar-collapsed .km-sidebar {
+    width: 86px;
+    min-width: 86px;
+    flex-basis: 86px;
+}
+
+/* Animasi area utama */
+.km-main {
+    min-width: 0;
+    transition: width 0.38s ease;
+}
+
+/* Sembunyikan tulisan */
+.km-shell.sidebar-collapsed .km-sidebar-brand-text,
+.km-shell.sidebar-collapsed .km-menu-label,
+.km-shell.sidebar-collapsed .km-nav a>span:not(.km-active-indicator),
+.km-shell.sidebar-collapsed .km-user>div:not(.km-avatar) {
+    opacity: 0;
+    visibility: hidden;
+    width: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Logo saat sidebar mengecil */
+.km-shell.sidebar-collapsed .km-sidebar-brand {
+    padding: 20px 8px;
+    margin-bottom: 15px;
+    gap: 0;
+}
+
+.km-shell.sidebar-collapsed .km-sidebar-logo {
+    width: 48px;
+    height: 48px;
+    margin: 0;
+}
+
+/* Menu menjadi ikon saja */
+.km-shell.sidebar-collapsed .km-nav a {
+    justify-content: center;
+    padding: 12px 0;
+    gap: 0;
+}
+
+.km-shell.sidebar-collapsed .km-nav a svg {
+    width: 21px;
+    height: 21px;
+    min-width: 21px;
+}
+
+/* Indikator aktif tetap mengikuti menu */
+.km-shell.sidebar-collapsed .km-nav-indicator {
+    left: 5px;
+    width: calc(100% - 10px);
+}
+
+/* Profil pengguna */
+.km-shell.sidebar-collapsed .km-user {
+    justify-content: center;
+    padding: 10px 0;
+}
+
+.km-shell.sidebar-collapsed .km-avatar {
+    flex-shrink: 0;
+}
+
+/* Tombol keluar */
+.km-shell.sidebar-collapsed .km-logout {
+    text-align: center;
+    font-size: 0;
+}
+
+.km-shell.sidebar-collapsed .km-logout::first-letter {
+    font-size: 18px;
+}
+
+/* =====================================
+   TOMBOL TOGGLE
+===================================== */
+
+.km-topbar-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.km-sidebar-toggle {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #e8ddce;
+    border-radius: 10px;
+    background: #fffaf3;
+    color: #593b27;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.km-sidebar-toggle svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.35s ease;
+}
+
+.km-sidebar-toggle:hover {
+    background: #593b27;
+    color: #ffffff;
+    border-color: #593b27;
+}
+
+.km-shell.sidebar-collapsed .km-sidebar-toggle svg {
+    transform: rotate(180deg);
+}
+
+/* Mengurangi animasi jika diminta perangkat */
+@media (prefers-reduced-motion: reduce) {
+
+    .km-sidebar,
+    .km-main,
+    .km-sidebar-toggle,
+    .km-sidebar-toggle svg {
+        transition: none !important;
+    }
+}
+
+
+/* =========================================
+   DASHBOARD WELCOME - FOTO KAMAR KOST
+========================================= */
+
+.km-dashboard-welcome {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 300px;
+    padding: 35px 38px;
+    margin-bottom: 22px;
+
+    border: 1px solid #ead8c1;
+    border-radius: 19px;
+
+    background-color: #f5e4ce;
+
+    background-image:
+        linear-gradient(90deg,
+            #fff3df 0%,
+            rgba(255, 243, 223, 0.98) 28%,
+            rgba(246, 224, 195, 0.90) 43%,
+            rgba(225, 190, 151, 0.55) 59%,
+            rgba(180, 132, 91, 0.08) 78%),
+        url('/images/dashboard_kost.jpg');
+
+    background-size: cover;
+    background-position: center right;
+    background-repeat: no-repeat;
+
+    box-shadow:
+        0 8px 28px rgba(81, 49, 23, 0.08);
+}
+
+/* AREA TEKS */
+
+.km-welcome-content {
+    position: relative;
+    z-index: 2;
+
+    width: 62%;
+    max-width: 590px;
+}
+
+/* LABEL */
+
+.km-dashboard-label {
+    display: inline-block;
+
+    padding: 8px 14px;
+    border-radius: 30px;
+
+    background: rgba(226, 177, 103, 0.23);
+    color: #986327;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+/* JUDUL */
+
+.km-dashboard-welcome h1 {
+    margin: 15px 0 10px;
+
+    color: #59351b;
+    font-size: 29px;
+    font-weight: 750;
+    line-height: 1.3;
+}
+
+/* DESKRIPSI */
+
+.km-dashboard-welcome p {
+    margin: 0 0 22px;
+
+    color: #79604b;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* TOMBOL TAMBAH */
+
+.km-dashboard-welcome .km-add-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 12px 19px;
+
+    border-radius: 10px;
+    background: #70452b;
+    color: #fff;
+
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+
+    box-shadow: 0 5px 13px rgba(82, 47, 24, 0.15);
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.km-dashboard-welcome .km-add-button:hover {
+    background: #59351b;
+    color: #fff;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 18px rgba(82, 47, 24, 0.20);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .km-dashboard-welcome {
+        min-height: 270px;
+        padding: 28px;
+    }
+
+    .km-welcome-content {
+        width: 70%;
+    }
+
+    .km-dashboard-welcome h1 {
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .km-dashboard-welcome {
+        min-height: 320px;
+        padding: 23px;
+
+        align-items: flex-start;
+
+        background-image:
+            linear-gradient(90deg,
+                #fff3df 0%,
+                rgba(255, 243, 223, 0.98) 28%,
+                rgba(246, 224, 195, 0.90) 43%,
+                rgba(225, 190, 151, 0.55) 59%,
+                rgba(180, 132, 91, 0.08) 78%),
+            url('/images/dashboard_kost.jpg');
+
+        background-size: cover;
+        background-position: center right;
+        background-repeat: no-repeat;
+    }
+
+    .km-welcome-content {
+        width: 100%;
+    }
+
+    .km-dashboard-welcome h1 {
+        font-size: 22px;
+    }
+
+    .km-dashboard-welcome p {
+        font-size: 13px;
+    }
+}

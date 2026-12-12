@@ -209,10 +209,10 @@
                                 <button type="button" class="km-room-detail" data-number="{{ $kamar->nomor_kamar }}"
                                     data-type="{{ $kamar->tipe_kamar }}" data-status="{{ ucfirst($kamar->status) }}"
                                     data-price="Rp{{ number_format($kamar->harga, 0, ',', '.') }}"
+                                    data-unit="{{ $kamar->tipe_sewa === 'bulanan' ? '/ bulan' : '/ hari' }}"
                                     data-description="{{ $kamar->deskripsi ?: 'Kamar kost nyaman untuk kebutuhan hunianmu.' }}"
                                     data-photos='@json($kamar->fotos->map(fn($foto) => asset('storage/' . $foto->path))->values())'
                                     data-facilities='@json($kamar->fasilitas->pluck('nama_fasilitas')->values())' onclick="lihatDetail(this)">
-                                    data-unit="{{ $kamar->tipe_sewa === 'bulanan' ? '/ bulan' : '/ hari' }}"
                                     Lihat Detail
                                 </button>
 
@@ -257,70 +257,97 @@
     </div>
 
     <!-- MODAL DETAIL -->
+    <!-- MODAL DETAIL KAMAR -->
     <div class="km-modal-overlay" id="modalDetail">
 
-        <div class="km-modal">
+        <div class="km-detail-modal">
 
-            <button type="button" class="km-modal-close" onclick="tutupDetail()">
+            <button type="button" class="km-detail-close" onclick="tutupDetail()">
                 &times;
             </button>
 
-            <span class="km-modal-label">DETAIL HUNIAN</span>
-
-            <h2 id="detailNama">Detail Kamar</h2>
+            <div class="km-detail-header">
+                <span>INFORMASI HUNIAN</span>
+                <h2 id="detailNama">Detail Kamar</h2>
+                <p>Kenali lebih dekat kamar pilihanmu sebelum melakukan pemesanan.</p>
+            </div>
 
             <!-- GALERI FOTO -->
             <div class="km-detail-gallery">
 
-                <img src="" id="detailFoto" alt="Foto kamar" style="display:none;">
+                <img src="" id="detailFoto" alt="Foto kamar">
 
                 <div id="detailFotoKosong" class="km-detail-photo-empty">
-                    🛏️
+                    <span>Foto kamar belum tersedia</span>
                 </div>
 
-                <button type="button" id="fotoSebelumnya" onclick="geserFoto(-1)">
+                <button type="button" id="fotoSebelumnya" class="km-gallery-arrow prev" onclick="geserFoto(-1)"
+                    aria-label="Foto sebelumnya">
                     &#10094;
                 </button>
 
-                <button type="button" id="fotoBerikutnya" onclick="geserFoto(1)">
+                <button type="button" id="fotoBerikutnya" class="km-gallery-arrow next" onclick="geserFoto(1)"
+                    aria-label="Foto berikutnya">
                     &#10095;
                 </button>
 
-                <span id="nomorFoto">0 / 0</span>
+                <div class="km-gallery-counter" id="nomorFoto">
+                    0 / 0
+                </div>
 
             </div>
 
-            <div class="km-modal-info">
+            <!-- THUMBNAIL FOTO -->
+            <div class="km-detail-thumbnails" id="detailThumbnails"></div>
 
-                <p><strong>Tipe:</strong> <span id="detailTipe"></span></p>
+            <!-- INFORMASI KAMAR -->
+            <div class="km-detail-body">
 
-                <p>
-                    <strong>Harga:</strong>
-                    <span id="detailHarga"></span>
-                    <span id="detailSatuan"></span>
-                </p>
+                <div class="km-detail-main-info">
 
-                <p><strong>Status:</strong> <span id="detailStatus"></span></p>
+                    <div>
+                        <span class="km-detail-caption">TIPE KAMAR</span>
+                        <strong id="detailTipe">-</strong>
+                    </div>
 
-                <p><strong>Deskripsi:</strong></p>
+                    <div>
+                        <span class="km-detail-caption">STATUS KAMAR</span>
+                        <strong id="detailStatus" class="km-detail-status">-</strong>
+                    </div>
 
-                <p id="detailDeskripsi"></p>
+                </div>
 
-                <!-- FASILITAS KAMAR -->
-                <p><strong>Fasilitas Kamar:</strong></p>
+                <div class="km-detail-price-box">
+                    <span>Harga Sewa Kamar</span>
+                    <div>
+                        <strong id="detailHarga">-</strong>
+                        <span id="detailSatuan"></span>
+                    </div>
+                </div>
 
-                <p id="detailFasilitas"></p>
+                <div class="km-detail-section">
+                    <h3>Deskripsi Kamar</h3>
+                    <p id="detailDeskripsi">-</p>
+                </div>
+
+                <div class="km-detail-section">
+                    <h3>Fasilitas Kamar</h3>
+                    <div id="detailFasilitas" class="km-detail-facilities">
+                        -
+                    </div>
+                </div>
 
             </div>
 
-            <button type="button" class="km-catalog-button" onclick="tutupDetail()">
-                Tutup Detail
-            </button>
+            <div class="km-detail-footer">
+                <button type="button" class="km-detail-close-button" onclick="tutupDetail()">
+                    Tutup Detail
+                </button>
+            </div>
 
         </div>
 
     </div>
-
 @endsection
 
 @push('scripts')
@@ -414,11 +441,14 @@
 
         });
 
-        // VARIABEL GALERI FOTO
+        // ======================================
+        // GALERI FOTO DETAIL KAMAR
+        // ======================================
+
         let daftarFoto = [];
         let indexFoto = 0;
+        let animasiFotoBerjalan = false;
 
-        // FUNGSI LIHAT DETAIL
         function lihatDetail(button) {
 
             document.getElementById('detailNama').textContent =
@@ -433,102 +463,201 @@
             document.getElementById('detailSatuan').textContent =
                 button.dataset.unit;
 
-            document.getElementById('detailStatus').textContent =
-                button.dataset.status;
+            const status = document.getElementById('detailStatus');
+
+            status.textContent = button.dataset.status;
+            status.className = 'km-detail-status ' +
+                (button.dataset.status.toLowerCase() === 'tersedia' ?
+                    'tersedia' :
+                    'terisi');
 
             document.getElementById('detailDeskripsi').textContent =
                 button.dataset.description || 'Belum ada deskripsi kamar.';
 
-            // MENAMPILKAN FASILITAS KAMAR
-            const fasilitas = JSON.parse(button.dataset.facilities || '[]');
+            // FASILITAS
+            const fasilitas = JSON.parse(
+                button.dataset.facilities || '[]'
+            );
 
-            document.getElementById('detailFasilitas').textContent =
-                fasilitas.length > 0 ?
-                fasilitas.join(', ') :
-                'Belum ada fasilitas.';
+            const wadahFasilitas =
+                document.getElementById('detailFasilitas');
 
-            // Ambil seluruh foto kamar
-            daftarFoto = JSON.parse(button.dataset.photos || '[]');
+            wadahFasilitas.innerHTML = '';
+
+            if (fasilitas.length > 0) {
+
+                fasilitas.forEach(function(nama) {
+
+                    const item = document.createElement('span');
+
+                    item.className = 'km-facility-chip';
+                    item.textContent = nama;
+
+                    wadahFasilitas.appendChild(item);
+
+                });
+
+            } else {
+
+                wadahFasilitas.textContent =
+                    'Belum ada fasilitas yang ditambahkan.';
+
+            }
+
+            // FOTO KAMAR
+            daftarFoto = JSON.parse(
+                button.dataset.photos || '[]'
+            );
+
             indexFoto = 0;
+            animasiFotoBerjalan = false;
 
-            tampilkanFoto();
+            buatThumbnail();
+            tampilkanFoto(false);
 
             document.getElementById('modalDetail').classList.add('active');
 
+            document.body.classList.add('km-modal-open');
+
         }
 
-        // FUNGSI MENAMPILKAN FOTO
-        function tampilkanFoto() {
+        // MEMBUAT THUMBNAIL
+        function buatThumbnail() {
+
+            const wadah = document.getElementById('detailThumbnails');
+
+            wadah.innerHTML = '';
+
+            daftarFoto.forEach(function(foto, index) {
+
+                const thumbnail = document.createElement('button');
+
+                thumbnail.type = 'button';
+                thumbnail.className = 'km-detail-thumbnail';
+
+                thumbnail.innerHTML = `
+                    <img src="${foto}" alt="Foto kamar ${index + 1}">
+                `;
+
+                thumbnail.addEventListener('click', function() {
+
+                    if (index === indexFoto || animasiFotoBerjalan) return;
+
+                    indexFoto = index;
+                    tampilkanFoto(true);
+
+                });
+
+                wadah.appendChild(thumbnail);
+
+            });
+
+        }
+
+        // MENAMPILKAN FOTO
+        function tampilkanFoto(denganAnimasi = true) {
 
             const gambar = document.getElementById('detailFoto');
             const fotoKosong = document.getElementById('detailFotoKosong');
+
             const sebelumnya = document.getElementById('fotoSebelumnya');
             const berikutnya = document.getElementById('fotoBerikutnya');
+
             const nomor = document.getElementById('nomorFoto');
+            const thumbnails = document.querySelectorAll('.km-detail-thumbnail');
 
             if (daftarFoto.length === 0) {
 
                 gambar.style.display = 'none';
                 fotoKosong.style.display = 'flex';
+
                 sebelumnya.style.display = 'none';
                 berikutnya.style.display = 'none';
 
                 nomor.textContent = '0 / 0';
 
+                document.getElementById('detailThumbnails').innerHTML = '';
+
                 return;
+
             }
 
             const fotoBaru = daftarFoto[indexFoto];
 
-            sebelumnya.style.display = daftarFoto.length > 1 ? 'block' : 'none';
-            berikutnya.style.display = daftarFoto.length > 1 ? 'block' : 'none';
+            sebelumnya.style.display =
+                daftarFoto.length > 1 ? 'flex' : 'none';
 
-            nomor.textContent = (indexFoto + 1) + ' / ' + daftarFoto.length;
+            berikutnya.style.display =
+                daftarFoto.length > 1 ? 'flex' : 'none';
 
-            // Foto lama mulai menghilang
-            gambar.classList.add('slide-hidden');
+            nomor.textContent =
+                (indexFoto + 1) + ' / ' + daftarFoto.length;
 
-            setTimeout(function() {
+            // PRELOAD FOTO SEBELUM DITAMPILKAN
+            const preload = new Image();
 
-                const preload = new Image();
+            preload.onload = function() {
 
-                preload.onload = function() {
+                if (denganAnimasi) {
 
-                    gambar.onload = function() {
-                        gambar.classList.remove('slide-hidden');
-                    };
+                    animasiFotoBerjalan = true;
+
+                    gambar.classList.add('foto-keluar');
+
+                    setTimeout(function() {
+
+                        gambar.src = fotoBaru;
+
+                        gambar.onload = function() {
+
+                            gambar.classList.remove('foto-keluar');
+                            gambar.classList.add('foto-masuk');
+
+                            setTimeout(function() {
+                                gambar.classList.remove('foto-masuk');
+                                animasiFotoBerjalan = false;
+                            }, 450);
+
+                        };
+
+                        gambar.src = fotoBaru;
+
+                    }, 250);
+
+                } else {
 
                     gambar.src = fotoBaru;
-                    gambar.style.display = 'block';
-                    fotoKosong.style.display = 'none';
+                    gambar.classList.remove('foto-keluar', 'foto-masuk');
 
-                    // Beri kesempatan browser menerapkan opacity 0
-                    requestAnimationFrame(function() {
-                        requestAnimationFrame(function() {
-                            gambar.classList.remove('slide-hidden');
-                        });
-                    });
+                }
 
-                };
+                gambar.style.display = 'block';
+                fotoKosong.style.display = 'none';
 
-                preload.onerror = function() {
+            };
 
-                    gambar.classList.remove('slide-hidden');
+            preload.onerror = function() {
 
-                    console.error('Foto gagal dimuat:', fotoBaru);
+                console.error('Foto gagal dimuat:', fotoBaru);
+                animasiFotoBerjalan = false;
 
-                };
+            };
 
-                preload.src = fotoBaru;
+            preload.src = fotoBaru;
 
-            }, 250);
+            // THUMBNAIL AKTIF
+            thumbnails.forEach(function(item, index) {
+
+                item.classList.toggle('active', index === indexFoto);
+
+            });
 
         }
 
-        // FUNGSI GESER FOTO
+        // GESER FOTO
         function geserFoto(arah) {
 
-            if (daftarFoto.length <= 1) return;
+            if (daftarFoto.length <= 1 || animasiFotoBerjalan) return;
 
             indexFoto += arah;
 
@@ -540,28 +669,48 @@
                 indexFoto = daftarFoto.length - 1;
             }
 
-            tampilkanFoto();
+            tampilkanFoto(true);
 
         }
 
-        // FUNGSI TUTUP MODAL
+        // TUTUP MODAL
         function tutupDetail() {
 
             document.getElementById('modalDetail').classList.remove('active');
 
+            document.body.classList.remove('km-modal-open');
+
         }
 
-        // TUTUP MODAL KETIKA KLIK BAGIAN LUAR
+        // KLIK AREA LUAR MODAL
         document.addEventListener('DOMContentLoaded', function() {
 
-            document.getElementById('modalDetail').addEventListener('click', function(e) {
+            const modal = document.getElementById('modalDetail');
 
-                if (e.target === this) {
+            modal.addEventListener('click', function(event) {
+
+                if (event.target === modal) {
                     tutupDetail();
                 }
 
             });
 
+            // TUTUP DENGAN TOMBOL ESC
+            document.addEventListener('keydown', function(event) {
+
+                if (event.key === 'Escape') {
+                    tutupDetail();
+                }
+
+                if (modal.classList.contains('active') && event.key === 'ArrowRight') {
+                    geserFoto(1);
+                }
+
+                if (modal.classList.contains('active') && event.key === 'ArrowLeft') {
+                    geserFoto(-1);
+                }
+
+            });
+
         });
-    </script>
-@endpush
+    @endpush

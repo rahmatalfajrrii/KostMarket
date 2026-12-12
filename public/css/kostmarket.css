@@ -3731,14 +3731,14 @@ li {
     font-weight: 750;
 }
 
-.km-customer-dashboard .km-dashboard-panel > p {
+.km-customer-dashboard .km-dashboard-panel>p {
     margin: 12px 0;
     color: #6f6255;
     font-size: 13px;
     line-height: 1.7;
 }
 
-.km-customer-dashboard .km-dashboard-panel > p strong {
+.km-customer-dashboard .km-dashboard-panel>p strong {
     color: #59351b;
 }
 
@@ -3817,5 +3817,1752 @@ li {
 
     .km-customer-dashboard .km-activity-item {
         align-items: flex-start;
+    }
+}
+
+
+/* =========================================
+   MODAL DETAIL KAMAR KOSTMARKET
+========================================= */
+
+body.km-modal-open {
+    overflow: hidden;
+}
+
+.km-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(35, 24, 15, 0.65);
+    backdrop-filter: blur(7px);
+}
+
+.km-modal-overlay.active {
+    display: flex;
+    animation: kmDetailFade 0.3s ease;
+}
+
+.km-detail-modal {
+    position: relative;
+    width: 100%;
+    max-width: 760px;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 30px;
+    border-radius: 22px;
+    background: #fffdf9;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25);
+    animation: kmDetailAppear 0.4s cubic-bezier(.2, .8, .2, 1);
+}
+
+.km-detail-close {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    z-index: 5;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: #f4eadc;
+    color: #593719;
+    font-size: 25px;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.km-detail-close:hover {
+    background: #633719;
+    color: white;
+    transform: rotate(90deg);
+}
+
+.km-detail-header {
+    padding-right: 35px;
+    margin-bottom: 20px;
+}
+
+.km-detail-header>span {
+    color: #b27a28;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.km-detail-header h2 {
+    margin: 8px 0;
+    color: #452713;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.km-detail-header p {
+    margin: 0;
+    color: #897765;
+    font-size: 13px;
+}
+
+/* GALERI FOTO */
+
+.km-detail-gallery {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    overflow: hidden;
+    border-radius: 17px;
+    background: #eee4d6;
+}
+
+.km-detail-gallery>img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    transition:
+        opacity .4s ease,
+        transform .5s cubic-bezier(.2, .7, .3, 1);
+}
+
+.km-detail-gallery>img.foto-keluar {
+    opacity: 0;
+    transform: translateX(-25px) scale(.98);
+}
+
+.km-detail-gallery>img.foto-masuk {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+}
+
+.km-detail-photo-empty {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    color: #806f5d;
+    font-size: 14px;
+}
+
+/* TOMBOL SLIDE */
+
+.km-gallery-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255, 255, 255, .7);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .9);
+    color: #593719;
+    font-size: 19px;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: .25s ease;
+}
+
+.km-gallery-arrow:hover {
+    background: #633719;
+    color: white;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.km-gallery-arrow.prev {
+    left: 15px;
+}
+
+.km-gallery-arrow.next {
+    right: 15px;
+}
+
+/* NOMOR FOTO */
+
+.km-gallery-counter {
+    position: absolute;
+    right: 15px;
+    bottom: 15px;
+    z-index: 3;
+    padding: 8px 14px;
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 30px;
+    background: rgba(35, 24, 15, .7);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* THUMBNAIL */
+
+.km-detail-thumbnails {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 14px 2px 8px;
+}
+
+.km-detail-thumbnail {
+    flex: 0 0 76px;
+    width: 76px;
+    height: 62px;
+    overflow: hidden;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    background: #eee4d6;
+    cursor: pointer;
+    opacity: .7;
+    transition: .25s ease;
+}
+
+.km-detail-thumbnail img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.km-detail-thumbnail:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+.km-detail-thumbnail.active {
+    border-color: #b27a28;
+    opacity: 1;
+    box-shadow: 0 3px 10px rgba(178, 122, 40, .2);
+}
+
+/* INFORMASI KAMAR */
+
+.km-detail-body {
+    margin-top: 20px;
+}
+
+.km-detail-main-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.km-detail-main-info>div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 15px;
+    border: 1px solid #eee3d4;
+    border-radius: 13px;
+    background: #fffaf3;
+}
+
+.km-detail-caption {
+    color: #9a846d;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.km-detail-main-info strong {
+    color: #53351f;
+    font-size: 14px;
+}
+
+.km-detail-status.tersedia {
+    color: #27804b;
+}
+
+.km-detail-status.terisi {
+    color: #b34a3d;
+}
+
+/* HARGA */
+
+.km-detail-price-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 15px;
+    padding: 19px;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #f7ead5, #fff8ed);
+}
+
+.km-detail-price-box>span {
+    color: #806b54;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.km-detail-price-box div {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.km-detail-price-box strong {
+    color: #633719;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.km-detail-price-box div span {
+    color: #806b54;
+    font-size: 13px;
+}
+
+/* DESKRIPSI DAN FASILITAS */
+
+.km-detail-section {
+    margin-top: 22px;
+}
+
+.km-detail-section h3 {
+    margin: 0 0 10px;
+    color: #4b2b17;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.km-detail-section p {
+    margin: 0;
+    color: #806f5d;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.km-detail-facilities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    color: #806f5d;
+    font-size: 13px;
+}
+
+.km-facility-chip {
+    padding: 8px 13px;
+    border: 1px solid #eadcc9;
+    border-radius: 30px;
+    background: #fff8ed;
+    color: #68472b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* FOOTER */
+
+.km-detail-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid #eee3d4;
+}
+
+.km-detail-close-button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    background: #633719;
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.km-detail-close-button:hover {
+    background: #8a5b31;
+    transform: translateY(-2px);
+}
+
+/* ANIMASI MODAL */
+
+@keyframes kmDetailFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes kmDetailAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+    .km-modal-overlay {
+        padding: 10px;
+    }
+
+    .km-detail-modal {
+        max-height: 94vh;
+        padding: 20px 16px;
+        border-radius: 17px;
+    }
+
+    .km-detail-header h2 {
+        font-size: 21px;
+    }
+
+    .km-detail-gallery {
+        height: 245px;
+    }
+
+    .km-detail-main-info {
+        grid-template-columns: 1fr;
+    }
+
+    .km-detail-price-box strong {
+        font-size: 21px;
+    }
+
+    .km-detail-thumbnail {
+        flex-basis: 65px;
+        width: 65px;
+        height: 55px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .km-detail-modal,
+    .km-detail-gallery img,
+    .km-gallery-arrow,
+    .km-detail-thumbnail {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* =========================================
+   TOMBOL LOGOUT KOSTMARKET
+========================================= */
+
+.km-logout-form {
+    width: 100%;
+    margin: 0;
+    padding: 0 12px 12px;
+}
+
+.km-logout {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    min-height: 49px;
+    padding: 0 15px;
+
+    border: 1px solid rgba(255, 231, 197, .22);
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, .07);
+    color: #f5e6d2;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    text-align: left;
+
+    transition: all .25s ease;
+}
+
+.km-logout svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    transition: transform .25s ease;
+}
+
+.km-logout span {
+    transition: all .25s ease;
+}
+
+.km-logout-arrow {
+    margin-left: auto;
+    font-size: 17px;
+    opacity: 0;
+    transform: translateX(-5px);
+    transition: all .25s ease;
+}
+
+.km-logout:hover {
+    background: #eac477;
+    border-color: #eac477;
+    color: #593b27;
+
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .13);
+    transform: translateY(-2px);
+}
+
+.km-logout:hover svg {
+    transform: translateX(3px);
+}
+
+.km-logout:hover .km-logout-arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.km-logout:active {
+    transform: scale(.98);
+}
+
+.km-logout:focus-visible {
+    outline: 3px solid rgba(234, 196, 119, .5);
+    outline-offset: 3px;
+}
+
+/* Tampilan layar kecil */
+@media (max-width: 768px) {
+    .km-logout-form {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+}
+
+
+/* =====================================================
+   KOSTMARKET - PREMIUM DASHBOARD CARDS
+===================================================== */
+
+.km-premium-stat-grid {
+    align-items: stretch;
+    gap: 20px;
+}
+
+.km-premium-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    min-height: 205px;
+    padding: 22px;
+    overflow: hidden;
+
+    background: linear-gradient(145deg, #ffffff 0%, #fdfaf5 100%);
+    border: 1px solid #eee3d5;
+    border-radius: 18px;
+
+    box-shadow: 0 5px 18px rgba(69, 39, 19, .055);
+
+    transition:
+        transform .28s ease,
+        box-shadow .28s ease,
+        border-color .28s ease;
+}
+
+.km-premium-card::before {
+    content: "";
+    position: absolute;
+    top: -45px;
+    right: -40px;
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    background: rgba(218, 173, 112, .09);
+    pointer-events: none;
+}
+
+.km-premium-card:hover {
+    transform: translateY(-5px);
+    border-color: #dfc39d;
+    box-shadow: 0 14px 30px rgba(69, 39, 19, .11);
+}
+
+.km-stat-top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.km-premium-card .km-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 49px;
+    height: 49px;
+    flex-shrink: 0;
+
+    color: #94632f;
+    background: linear-gradient(145deg, #fbf1df, #f3e2c6);
+    border: 1px solid #f0dfc5;
+    border-radius: 14px;
+
+    transition: transform .28s ease, background .28s ease;
+}
+
+.km-premium-card:hover .km-stat-icon {
+    transform: translateY(-2px) scale(1.05);
+    background: #f2dfbf;
+}
+
+.km-premium-card .km-stat-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.km-premium-card .km-stat-icon-gold {
+    background: linear-gradient(145deg, #f8e8c9, #eed3a5);
+}
+
+.km-stat-icon-gold .km-rupiah {
+    color: #855a28;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.km-stat-tag {
+    padding: 6px 9px;
+    border: 1px solid #eee4d7;
+    border-radius: 20px;
+    background: #faf6ef;
+    color: #a18460;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .7px;
+}
+
+.km-stat-information {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+}
+
+.km-premium-card .km-stat-information>span {
+    display: block;
+    margin-bottom: 7px;
+    color: #887967;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.km-premium-card .km-stat-information h2 {
+    margin: 0;
+    color: #503723;
+    font-size: clamp(23px, 2vw, 29px);
+    line-height: 1.3;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+    letter-spacing: -.7px;
+}
+
+.km-stat-information small {
+    display: block;
+    margin-top: 7px;
+    color: #a09283;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.km-stat-progress {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 4px;
+    margin-top: 20px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #f0e9df;
+}
+
+.km-stat-progress span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #b98749, #e5c48e);
+    transform: scaleX(.55);
+    transform-origin: left;
+    transition: transform .35s ease;
+}
+
+.km-premium-card:hover .km-stat-progress span {
+    transform: scaleX(1);
+}
+
+/* =====================================================
+   PREMIUM DASHBOARD PANELS
+===================================================== */
+
+.km-premium-panel {
+    padding: 23px;
+    background: linear-gradient(145deg, #fff 0%, #fdfbf7 100%);
+    border: 1px solid #eee4d8;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(69, 39, 19, .05);
+    transition: box-shadow .25s ease, border-color .25s ease;
+}
+
+.km-premium-panel:hover {
+    border-color: #e5d2b7;
+    box-shadow: 0 10px 25px rgba(69, 39, 19, .075);
+}
+
+.km-premium-panel .km-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.km-panel-eyebrow {
+    display: block;
+    margin-bottom: 5px;
+    color: #b18a58;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+}
+
+.km-premium-panel .km-panel-heading h3 {
+    margin: 0;
+    color: #503723;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.km-panel-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 41px;
+    height: 41px;
+    flex-shrink: 0;
+    color: #956a38;
+    background: #f8efdf;
+    border: 1px solid #efe0c9;
+    border-radius: 12px;
+}
+
+.km-panel-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #95652f;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color .2s ease, gap .2s ease;
+}
+
+.km-panel-link:hover {
+    color: #593b27;
+    gap: 9px;
+}
+
+/* =====================================================
+   INFORMATION LIST
+===================================================== */
+
+.km-information-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.km-information-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #f0e9e0;
+}
+
+.km-information-row:last-child {
+    border-bottom: 0;
+}
+
+.km-information-row span {
+    color: #948575;
+    font-size: 11px;
+}
+
+.km-information-row strong {
+    color: #5c412d;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: right;
+}
+
+/* =====================================================
+   ACTIVITY LIST
+===================================================== */
+
+.km-premium-panel .km-activity-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.km-premium-panel .km-activity-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid #f0e9e0;
+}
+
+.km-premium-panel .km-activity-item:first-child {
+    padding-top: 3px;
+}
+
+.km-premium-panel .km-activity-item:last-child {
+    padding-bottom: 3px;
+    border-bottom: 0;
+}
+
+.km-premium-panel .km-activity-item strong {
+    color: #59412e;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.km-premium-panel .km-activity-item p {
+    margin: 5px 0 0;
+    color: #9b8d7d;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.km-premium-panel .km-activity-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 10px;
+    border: 1px solid #eee3d2;
+    border-radius: 20px;
+    background: #faf4e9;
+    color: #956a38;
+    font-size: 9px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* =====================================================
+   ROOM STATUS CARDS
+===================================================== */
+
+.km-premium-room-status {
+    position: relative;
+    min-width: 0;
+    padding: 19px;
+    overflow: hidden;
+    border: 1px solid #eee3d5;
+    border-radius: 14px;
+    background: #fffdf9;
+    box-shadow: 0 4px 13px rgba(69, 39, 19, .04);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.km-premium-room-status:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(69, 39, 19, .09);
+}
+
+.km-premium-room-status span {
+    display: block;
+    color: #8c7863;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.km-premium-room-status strong {
+    display: block;
+    margin: 8px 0 3px;
+    color: #593b27;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.km-premium-room-status small {
+    color: #a09283;
+    font-size: 10px;
+}
+
+.km-status-accent {
+    width: 38px;
+    height: 4px;
+    margin-top: 13px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #b98749, #e6c895);
+}
+
+/* =====================================================
+   CHART DETAILS
+===================================================== */
+
+.km-chart-period {
+    padding: 7px 10px;
+    border: 1px solid #eee4d7;
+    border-radius: 20px;
+    background: #faf6ef;
+    color: #98764d;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.km-premium-panel .km-chart-bar {
+    border-radius: 7px 7px 2px 2px;
+    background: linear-gradient(180deg, #d7b27b, #95683a);
+    box-shadow: 0 3px 8px rgba(149, 104, 58, .13);
+    transition: filter .2s ease, opacity .2s ease;
+}
+
+.km-premium-panel .km-chart-column:hover .km-chart-bar {
+    filter: brightness(1.08);
+}
+
+.km-premium-panel .km-chart-note {
+    color: #9a8b7a;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+/* =====================================================
+   EMPTY STATE
+===================================================== */
+
+.km-premium-panel .km-dashboard-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 110px;
+    padding: 20px;
+    border: 1px dashed #e6d7c4;
+    border-radius: 12px;
+    background: #fdfaf5;
+    color: #a38b6c;
+    text-align: center;
+}
+
+.km-premium-panel .km-dashboard-empty p {
+    margin: 0;
+    color: #978776;
+    font-size: 11px;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1050px) {
+    .km-premium-stat-grid {
+        gap: 15px;
+    }
+
+    .km-premium-card {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 768px) {
+    .km-premium-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .km-premium-card {
+        min-height: 190px;
+    }
+
+    .km-premium-panel {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 520px) {
+    .km-premium-stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .km-premium-card {
+        min-height: 175px;
+    }
+
+    .km-premium-panel .km-panel-heading {
+        align-items: flex-start;
+    }
+
+    .km-premium-panel .km-activity-item {
+        align-items: flex-start;
+    }
+
+    .km-premium-panel .km-activity-status {
+        max-width: 115px;
+        white-space: normal;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .km-premium-card,
+    .km-premium-card *,
+    .km-premium-panel,
+    .km-premium-room-status {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+
+/* ICON JUDUL PANEL DASHBOARD */
+.km-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.km-panel-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: #f8eddb;
+    color: #98652f;
+    border: 1px solid #eee0c9;
+    transition: all .25s ease;
+}
+
+.km-panel-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.km-dashboard-panel:hover .km-panel-icon {
+    background: #eac477;
+    color: #593b27;
+    transform: translateY(-2px);
+}
+
+.km-panel-title h3 {
+    margin: 0;
+}
+
+.km-panel-title small {
+    display: block;
+    margin-top: 4px;
+    color: #998b7d;
+    font-size: 11px;
+}
+
+
+/* =========================================
+   PREMIUM TOPBAR KOSTMARKET
+========================================= */
+
+.km-topbar {
+    min-height: 82px;
+    padding: 14px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: #fffdf9;
+    border-bottom: 1px solid #eee5d8;
+    box-shadow: 0 4px 18px rgba(69, 39, 19, 0.035);
+    position: relative;
+    z-index: 50;
+}
+
+/* BAGIAN KIRI */
+
+.km-topbar-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.km-sidebar-toggle {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #eee3d4;
+    border-radius: 12px;
+    background: #fbf5e9;
+    color: #694528;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+.km-sidebar-toggle:hover {
+    background: #eac477;
+    border-color: #eac477;
+    color: #452713;
+    transform: translateY(-2px);
+}
+
+.km-sidebar-toggle svg {
+    width: 21px;
+    height: 21px;
+}
+
+.km-topbar-page h3 {
+    margin: 0;
+    color: #452713;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -.3px;
+}
+
+.km-topbar-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    color: #a99a88;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.km-topbar-breadcrumb svg {
+    width: 12px;
+    height: 12px;
+}
+
+.km-topbar-breadcrumb strong {
+    color: #98652f;
+    font-weight: 600;
+}
+
+/* BAGIAN KANAN */
+
+.km-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* TANGGAL */
+
+.km-topbar-date {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-right: 18px;
+    border-right: 1px solid #eee5d8;
+}
+
+.km-topbar-date-icon {
+    width: 39px;
+    height: 39px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8efdf;
+    color: #98652f;
+}
+
+.km-topbar-date-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.km-topbar-date strong,
+.km-topbar-date small {
+    display: block;
+}
+
+.km-topbar-date strong {
+    color: #593b27;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.km-topbar-date small {
+    margin-top: 3px;
+    color: #a29586;
+    font-size: 10px;
+}
+
+/* NOTIFIKASI */
+
+.km-notification {
+    position: relative;
+}
+
+.km-notification summary {
+    list-style: none;
+}
+
+.km-notification summary::-webkit-details-marker {
+    display: none;
+}
+
+.km-notification-button {
+    width: 41px;
+    height: 41px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #eee5d8;
+    border-radius: 12px;
+    background: #fff;
+    color: #795638;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+.km-notification-button:hover,
+.km-notification[open] .km-notification-button {
+    background: #f8eddb;
+    border-color: #e9d5b7;
+    color: #593b27;
+}
+
+.km-notification-button svg {
+    width: 20px;
+    height: 20px;
+}
+
+.km-notification-dropdown {
+    position: absolute;
+    top: calc(100% + 15px);
+    right: -10px;
+    width: 310px;
+    padding: 18px;
+    background: #fffdf9;
+    border: 1px solid #eee5d8;
+    border-radius: 17px;
+    box-shadow: 0 15px 40px rgba(69, 39, 19, .13);
+    animation: kmDropdownShow .2s ease;
+}
+
+@keyframes kmDropdownShow {
+    from {
+        opacity: 0;
+        transform: translateY(-7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.km-notification-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #f0e8dc;
+}
+
+.km-notification-header strong,
+.km-notification-header small {
+    display: block;
+}
+
+.km-notification-header strong {
+    color: #593b27;
+    font-size: 14px;
+}
+
+.km-notification-header small {
+    margin-top: 4px;
+    color: #a29586;
+    font-size: 10px;
+}
+
+.km-notification-icon {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #f8eddb;
+    color: #98652f;
+}
+
+.km-notification-icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.km-notification-empty {
+    padding: 27px 10px 20px;
+    text-align: center;
+}
+
+.km-notification-empty-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: #f8eddb;
+    color: #98652f;
+}
+
+.km-notification-empty-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.km-notification-empty strong {
+    display: block;
+    color: #593b27;
+    font-size: 12px;
+}
+
+.km-notification-empty p {
+    margin: 5px 0 0;
+    color: #a29586;
+    font-size: 10px;
+}
+
+/* PROFIL */
+
+.km-topbar-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 10px 5px 5px;
+    border: 1px solid #eee5d8;
+    border-radius: 14px;
+    background: #fff;
+    transition: all .25s ease;
+}
+
+.km-topbar-profile:hover {
+    background: #fbf5e9;
+    border-color: #e8d5b9;
+}
+
+.km-topbar-avatar {
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #eac477, #c58c43);
+    color: #452713;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.km-topbar-user-info strong,
+.km-topbar-user-info small {
+    display: block;
+}
+
+.km-topbar-user-info strong {
+    max-width: 125px;
+    overflow: hidden;
+    color: #593b27;
+    font-size: 11px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.km-topbar-user-info small {
+    margin-top: 3px;
+    color: #a29586;
+    font-size: 10px;
+}
+
+.km-profile-chevron {
+    width: 15px;
+    height: 15px;
+    margin-left: 3px;
+    color: #a29586;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .km-topbar {
+        padding: 13px 18px;
+    }
+
+    .km-topbar-actions {
+        gap: 12px;
+    }
+
+    .km-topbar-date {
+        padding-right: 12px;
+    }
+}
+
+@media (max-width: 650px) {
+    .km-topbar {
+        min-height: 70px;
+        padding: 10px 13px;
+        gap: 10px;
+    }
+
+    .km-topbar-heading {
+        gap: 10px;
+    }
+
+    .km-topbar-page h3 {
+        font-size: 14px;
+    }
+
+    .km-topbar-breadcrumb {
+        font-size: 9px;
+    }
+
+    .km-topbar-date {
+        display: none;
+    }
+
+    .km-topbar-actions {
+        gap: 9px;
+    }
+
+    .km-topbar-profile {
+        gap: 0;
+        padding: 3px;
+        border: none;
+        background: transparent;
+    }
+
+    .km-topbar-user-info,
+    .km-profile-chevron {
+        display: none;
+    }
+
+    .km-topbar-avatar {
+        width: 36px;
+        height: 36px;
+    }
+
+    .km-notification-dropdown {
+        position: fixed;
+        top: 75px;
+        right: 12px;
+        width: min(310px, calc(100vw - 24px));
+    }
+}
+
+
+/* =========================================
+   DROPDOWN PROFIL SEMUA ROLE
+========================================= */
+
+.km-profile-dropdown {
+    position: relative;
+}
+
+/* Hilangkan marker bawaan details */
+.km-profile-dropdown>summary {
+    list-style: none;
+}
+
+.km-profile-dropdown>summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Tombol profil */
+.km-topbar-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 10px 5px 5px;
+    border: 1px solid #eee5d8;
+    border-radius: 14px;
+    background: #fff;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+.km-topbar-profile:hover,
+.km-profile-dropdown[open] .km-topbar-profile {
+    background: #fbf5e9;
+    border-color: #e8d5b9;
+}
+
+/* Avatar */
+.km-topbar-avatar {
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #eac477, #c58c43);
+    color: #452713;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+/* Nama dan role */
+.km-topbar-user-info strong,
+.km-topbar-user-info small {
+    display: block;
+}
+
+.km-topbar-user-info strong {
+    max-width: 125px;
+    overflow: hidden;
+    color: #593b27;
+    font-size: 11px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.km-topbar-user-info small {
+    margin-top: 3px;
+    color: #a29586;
+    font-size: 10px;
+}
+
+/* Panah dropdown */
+.km-profile-chevron {
+    width: 15px;
+    height: 15px;
+    margin-left: 3px;
+    color: #a29586;
+    transition: transform .25s ease;
+}
+
+.km-profile-dropdown[open] .km-profile-chevron {
+    transform: rotate(180deg);
+}
+
+/* Kotak dropdown */
+.km-profile-menu {
+    position: absolute;
+    top: calc(100% + 14px);
+    right: 0;
+    width: 310px;
+    padding: 18px;
+    background: #fffdf9;
+    border: 1px solid #eee5d8;
+    border-radius: 17px;
+    box-shadow: 0 15px 40px rgba(69, 39, 19, .14);
+    z-index: 100;
+    animation: kmProfileDropdownShow .2s ease;
+}
+
+@keyframes kmProfileDropdownShow {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header profil */
+.km-profile-menu-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.km-profile-menu-avatar {
+    width: 49px;
+    height: 49px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #eac477, #c58c43);
+    color: #452713;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.km-profile-menu-identity {
+    min-width: 0;
+}
+
+.km-profile-menu-identity strong {
+    display: block;
+    color: #593b27;
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.km-profile-menu-identity small {
+    display: block;
+    margin-top: 4px;
+    color: #a29586;
+    font-size: 10px;
+    overflow-wrap: anywhere;
+}
+
+/* Role */
+.km-profile-role {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 13px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #f8eddb;
+    color: #79502d;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.km-profile-role-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #c58c43;
+}
+
+/* Garis pemisah */
+.km-profile-divider {
+    height: 1px;
+    margin: 15px 0;
+    background: #f0e8dc;
+}
+
+/* Informasi profil */
+.km-profile-information-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 13px;
+    color: #593b27;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.km-profile-information-title svg {
+    width: 17px;
+    height: 17px;
+    color: #98652f;
+}
+
+.km-profile-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 0;
+}
+
+.km-profile-detail small {
+    color: #a29586;
+    font-size: 10px;
+}
+
+.km-profile-detail strong {
+    color: #593b27;
+    font-size: 11px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Tombol logout */
+.km-profile-logout-form {
+    margin: 0;
+}
+
+.km-profile-logout {
+    width: 100%;
+    min-height: 43px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 13px;
+    border: 1px solid #f0d9d5;
+    border-radius: 11px;
+    background: #fff7f5;
+    color: #b34b3e;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+.km-profile-logout svg {
+    width: 18px;
+    height: 18px;
+}
+
+.km-profile-logout:hover {
+    background: #b34b3e;
+    border-color: #b34b3e;
+    color: #fff;
+}
+
+/* RESPONSIVE */
+@media (max-width: 650px) {
+    .km-profile-menu {
+        position: fixed;
+        top: 75px;
+        right: 12px;
+        width: min(310px, calc(100vw - 24px));
+    }
+
+    .km-topbar-user-info,
+    .km-profile-chevron {
+        display: none;
+    }
+
+    .km-topbar-profile {
+        padding: 3px;
+        border: none;
+        background: transparent;
     }
 }

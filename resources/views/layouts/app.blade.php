@@ -7,6 +7,8 @@
 
     <title>@yield('title', 'Dashboard') - KostMarket</title>
 
+    <link rel="icon" type="image/png" href="{{ asset('images/logo_Kos.png') }}">
+
     <link rel="stylesheet" href="{{ asset('css/kostmarket.css') }}">
 
     <!-- Google Font Poppins -->
@@ -38,9 +40,9 @@
 
             <nav class="km-nav">
 
+
                 {{-- DASHBOARD --}}
-                <a href="{{ route('dashboard') }}" wire:navigate
-                    class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
 
                     @if (request()->routeIs('dashboard'))
                         <span class="km-active-indicator"></span>
@@ -55,30 +57,30 @@
                     <span>Dashboard</span>
                 </a>
 
+
                 @if (in_array(Auth::user()->role, ['admin'], true))
-                {{-- DATA CUSTOMER --}}
-                <a href="{{ route('customers.index') }}"
-                    class="{{ request()->routeIs('customers.*') ? 'active' : '' }}">
+                    {{-- DATA CUSTOMER --}}
+                    <a href="{{ route('customers.index') }}"
+                        class="{{ request()->routeIs('customers.*') ? 'active' : '' }}">
 
-                    @if (request()->routeIs('customers.*'))
-                        <span class="km-active-indicator"></span>
-                    @endif
+                        @if (request()->routeIs('customers.*'))
+                            <span class="km-active-indicator"></span>
+                        @endif
 
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                        <circle cx="10" cy="7" r="4"></circle>
-                        <path d="M20 21v-2a4 4 0 0 0-3-3.87"></path>
-                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                    </svg>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="10" cy="7" r="4"></circle>
+                            <path d="M20 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
 
-                    <span>Data Customer</span>
-                </a>
+                        <span>Data Customer</span>
+                    </a>
 
                 @endif
 
                 {{-- KATALOG KAMAR --}}
-                <a href="{{ route('katalog-kos') }}"
-                    class="{{ request()->routeIs('katalog-kos*') ? 'active' : '' }}">
+                <a href="{{ route('katalog-kos') }}" class="{{ request()->routeIs('katalog-kos*') ? 'active' : '' }}">
 
                     @if (request()->routeIs('katalog-kos*'))
                         <span class="km-active-indicator"></span>
@@ -95,68 +97,72 @@
 
                 @if (in_array(Auth::user()->role, ['admin', 'pemilik'], true))
                     <a href="{{ route('kos.index') }}" class="{{ request()->routeIs('kos.*') ? 'active' : '' }}">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v11H3z"></path><path d="M9 21v-7h6v7"></path></svg>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 10 12 3l9 7v11H3z"></path>
+                            <path d="M9 21v-7h6v7"></path>
+                        </svg>
                         <span>Manajemen Kos</span>
                     </a>
                 @endif
 
                 @if (in_array(Auth::user()->role, ['admin', 'pemilik'], true))
-                {{-- DATA KAMAR --}}
-                <a href="{{ route('kamars.index') }}" class="{{ request()->routeIs('kamars.*') ? 'active' : '' }}">
+                    {{-- DATA KAMAR --}}
+                    <a href="{{ route('kamars.index') }}"
+                        class="{{ request()->routeIs('kamars.*') ? 'active' : '' }}">
 
-                    @if (request()->routeIs('kamars.*'))
-                        <span class="km-active-indicator"></span>
-                    @endif
+                        @if (request()->routeIs('kamars.*'))
+                            <span class="km-active-indicator"></span>
+                        @endif
 
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M3 21V5"></path>
-                        <path d="M3 17h18v4"></path>
-                        <path d="M21 21V9a2 2 0 0 0-2-2H7a4 4 0 0 0-4 4"></path>
-                        <path d="M7 11h4v4H7z"></path>
-                    </svg>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 21V5"></path>
+                            <path d="M3 17h18v4"></path>
+                            <path d="M21 21V9a2 2 0 0 0-2-2H7a4 4 0 0 0-4 4"></path>
+                            <path d="M7 11h4v4H7z"></path>
+                        </svg>
 
-                    <span>Data Kamar</span>
-                </a>
-
-                @endif
-
-                @if (in_array(Auth::user()->role, ['admin'], true))
-                {{-- DATA FASILITAS --}}
-                <a href="{{ route('fasilitas.index') }}"
-                    class="{{ request()->routeIs('fasilitas.*') ? 'active' : '' }}">
-
-                    @if (request()->routeIs('fasilitas.*'))
-                        <span class="km-active-indicator"></span>
-                    @endif
-
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 3v18"></path>
-                        <path d="M3 12h18"></path>
-                        <path d="m5.6 5.6 12.8 12.8"></path>
-                        <path d="m18.4 5.6-12.8 12.8"></path>
-                        <circle cx="12" cy="12" r="8"></circle>
-                    </svg>
-
-                    <span>Data Fasilitas</span>
-                </a>
+                        <span>Data Kamar</span>
+                    </a>
 
                 @endif
 
                 @if (in_array(Auth::user()->role, ['admin'], true))
-                {{-- DATA USER --}}
-                <a href="{{ route('users.index') }}" class="{{ request()->routeIs('users.*') ? 'active' : '' }}">
+                    {{-- DATA FASILITAS --}}
+                    <a href="{{ route('fasilitas.index') }}"
+                        class="{{ request()->routeIs('fasilitas.*') ? 'active' : '' }}">
 
-                    @if (request()->routeIs('users.*'))
-                        <span class="km-active-indicator"></span>
-                    @endif
+                        @if (request()->routeIs('fasilitas.*'))
+                            <span class="km-active-indicator"></span>
+                        @endif
 
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <circle cx="12" cy="8" r="4"></circle>
-                        <path d="M4 21a8 8 0 0 1 16 0"></path>
-                    </svg>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v18"></path>
+                            <path d="M3 12h18"></path>
+                            <path d="m5.6 5.6 12.8 12.8"></path>
+                            <path d="m18.4 5.6-12.8 12.8"></path>
+                            <circle cx="12" cy="12" r="8"></circle>
+                        </svg>
 
-                    <span>Data User</span>
-                </a>
+                        <span>Data Fasilitas</span>
+                    </a>
+
+                @endif
+
+                @if (in_array(Auth::user()->role, ['admin'], true))
+                    {{-- DATA USER --}}
+                    <a href="{{ route('users.index') }}" class="{{ request()->routeIs('users.*') ? 'active' : '' }}">
+
+                        @if (request()->routeIs('users.*'))
+                            <span class="km-active-indicator"></span>
+                        @endif
+
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="8" r="4"></circle>
+                            <path d="M4 21a8 8 0 0 1 16 0"></path>
+                        </svg>
+
+                        <span>Data User</span>
+                    </a>
 
                 @endif
 
@@ -200,38 +206,39 @@
                 </a>
 
                 @if (in_array(Auth::user()->role, ['admin'], true))
-                {{-- LAPORAN PENDAPATAN --}}
-                <a href="{{ route('laporan.pendapatan') }}"
-                    class="{{ request()->routeIs('laporan.*') ? 'active' : '' }}">
+                    {{-- LAPORAN PENDAPATAN --}}
+                    <a href="{{ route('laporan.pendapatan') }}"
+                        class="{{ request()->routeIs('laporan.*') ? 'active' : '' }}">
 
-                    @if (request()->routeIs('laporan.*'))
-                        <span class="km-active-indicator"></span>
-                    @endif
+                        @if (request()->routeIs('laporan.*'))
+                            <span class="km-active-indicator"></span>
+                        @endif
 
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M3 3v18h18"></path>
-                        <path d="m7 14 4-4 3 3 6-7"></path>
-                    </svg>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 3v18h18"></path>
+                            <path d="m7 14 4-4 3 3 6-7"></path>
+                        </svg>
 
-                    <span>Laporan Pendapatan</span>
-                </a>
+                        <span>Laporan Pendapatan</span>
+                    </a>
 
                 @endif
 
                 @if (Auth::user()->role === 'admin')
-                {{-- ULASAN --}}
-                <a href="{{ route('reviews.index') }}" class="{{ request()->routeIs('reviews.*') ? 'active' : '' }}">
+                    {{-- ULASAN --}}
+                    <a href="{{ route('reviews.index') }}"
+                        class="{{ request()->routeIs('reviews.*') ? 'active' : '' }}">
 
-                    @if (request()->routeIs('reviews.*'))
-                        <span class="km-active-indicator"></span>
-                    @endif
+                        @if (request()->routeIs('reviews.*'))
+                            <span class="km-active-indicator"></span>
+                        @endif
 
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3z"></path>
-                    </svg>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3z"></path>
+                        </svg>
 
-                    <span>Ulasan</span>
-                </a>
+                        <span>Ulasan</span>
+                    </a>
                 @endif
 
             </nav>
@@ -249,13 +256,23 @@
                     </div>
                 </div>
 
-                <form action="{{ route('logout') }}" method="POST">
+
+                <form action="{{ route('logout') }}" method="POST" class="km-logout-form">
                     @csrf
 
                     <button type="submit" class="km-logout">
-                        ⇥ Keluar
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M10 17l5-5-5-5" />
+                            <path d="M15 12H3" />
+                            <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" />
+                        </svg>
+
+                        <span>Keluar</span>
+
+                        <span class="km-logout-arrow">→</span>
                     </button>
                 </form>
+
 
             </div>
 
@@ -264,28 +281,222 @@
         <!-- AREA UTAMA -->
         <div class="km-main">
 
-            <!-- TOPBAR -->
 
+            <!-- TOPBAR PREMIUM -->
             <header class="km-topbar">
 
+                {{-- BAGIAN KIRI --}}
                 <div class="km-topbar-heading">
 
                     <button type="button" class="km-sidebar-toggle" id="kmSidebarToggle" aria-label="Tutup sidebar"
                         aria-expanded="true" title="Tutup sidebar">
-                        <svg viewBox="0 0 24 24">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round">
                             <rect x="3" y="4" width="18" height="16" rx="2" />
                             <path d="M9 4v16" />
                             <path d="m14 9 3 3-3 3" />
                         </svg>
                     </button>
 
-                    <div>
+                    <div class="km-topbar-page">
                         <h3>@yield('page_heading', 'Dashboard')</h3>
-                        <small>KostMarket / @yield('page_heading', 'Dashboard')</small>
+
+                        <div class="km-topbar-breadcrumb">
+                            <span>KostMarket</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="m9 18 6-6-6-6" />
+                            </svg>
+                            <strong>@yield('page_heading', 'Dashboard')</strong>
+                        </div>
                     </div>
 
                 </div>
+
+                {{-- BAGIAN KANAN --}}
+                <div class="km-topbar-actions">
+
+                    {{-- TANGGAL DAN SAPAAN --}}
+                    <div class="km-topbar-date">
+                        <div class="km-topbar-date-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="5" width="18" height="16" rx="2" />
+                                <path d="M16 3v4M8 3v4M3 10h18" />
+                            </svg>
+                        </div>
+
+                        <div>
+                            <strong>
+                                @php
+                                    $jam = now()->hour;
+                                    $sapaan =
+                                        $jam < 11
+                                            ? 'Selamat pagi'
+                                            : ($jam < 15
+                                                ? 'Selamat siang'
+                                                : ($jam < 18
+                                                    ? 'Selamat sore'
+                                                    : 'Selamat malam'));
+                                @endphp
+
+                                {{ $sapaan }}
+                            </strong>
+
+                            <small>
+                                {{ now()->locale('id')->translatedFormat('l, d F Y') }}
+                            </small>
+                        </div>
+                    </div>
+
+                    {{-- NOTIFIKASI --}}
+                    <details class="km-notification">
+                        <summary class="km-notification-button" aria-label="Buka notifikasi" title="Notifikasi">
+
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+                                <path d="M10 21h4" />
+                            </svg>
+                        </summary>
+
+                        <div class="km-notification-dropdown">
+                            <div class="km-notification-header">
+                                <div>
+                                    <strong>Notifikasi</strong>
+                                    <small>Pemberitahuan KostMarket</small>
+                                </div>
+
+                                <span class="km-notification-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.8">
+                                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+                                        <path d="M10 21h4" />
+                                    </svg>
+                                </span>
+                            </div>
+
+                            <div class="km-notification-empty">
+                                <div class="km-notification-empty-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+                                        <path d="M10 21h4" />
+                                    </svg>
+                                </div>
+
+                                <strong>Belum ada notifikasi</strong>
+                                <p>Pemberitahuan terbaru akan muncul di sini.</p>
+                            </div>
+                        </div>
+                    </details>
+
+
+                    {{-- DROPDOWN PROFIL PENGGUNA --}}
+                    <details class="km-profile-dropdown">
+
+                        <summary class="km-topbar-profile">
+
+                            <div class="km-topbar-avatar">
+                                {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+                            </div>
+
+                            <div class="km-topbar-user-info">
+                                <strong>{{ Auth::user()->name }}</strong>
+                                <small>{{ ucfirst(Auth::user()->role) }}</small>
+                            </div>
+
+                            <svg class="km-profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m6 9 6 6 6-6" />
+                            </svg>
+
+                        </summary>
+
+                        {{-- ISI DROPDOWN --}}
+                        <div class="km-profile-menu">
+
+                            <div class="km-profile-menu-header">
+
+                                <div class="km-profile-menu-avatar">
+                                    {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+                                </div>
+
+                                <div class="km-profile-menu-identity">
+                                    <strong>{{ Auth::user()->name }}</strong>
+                                    <small>{{ Auth::user()->email }}</small>
+                                </div>
+
+                            </div>
+
+                            <div class="km-profile-role">
+                                <span class="km-profile-role-dot"></span>
+                                {{ ucfirst(Auth::user()->role) }}
+                            </div>
+
+                            <div class="km-profile-divider"></div>
+
+                            {{-- INFORMASI PROFIL --}}
+                            <div class="km-profile-information">
+
+                                <div class="km-profile-information-title">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="8" r="4" />
+                                        <path d="M4 21a8 8 0 0 1 16 0" />
+                                    </svg>
+
+                                    <span>Informasi Profil</span>
+                                </div>
+
+                                <div class="km-profile-detail">
+                                    <small>Nama Lengkap</small>
+                                    <strong>{{ Auth::user()->name }}</strong>
+                                </div>
+
+                                <div class="km-profile-detail">
+                                    <small>Email</small>
+                                    <strong>{{ Auth::user()->email }}</strong>
+                                </div>
+
+                                <div class="km-profile-detail">
+                                    <small>Jenis Akun</small>
+                                    <strong>{{ ucfirst(Auth::user()->role) }}</strong>
+                                </div>
+
+                            </div>
+
+                            <div class="km-profile-divider"></div>
+
+                            {{-- LOGOUT --}}
+                            <form action="{{ route('logout') }}" method="POST" class="km-profile-logout-form">
+
+                                @csrf
+
+                                <button type="submit" class="km-profile-logout">
+
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M10 17l5-5-5-5" />
+                                        <path d="M15 12H3" />
+                                        <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" />
+                                    </svg>
+
+                                    <span>Keluar dari Akun</span>
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </details>
+
+
+                </div>
+
             </header>
+
 
 
             <!-- KONTEN HALAMAN -->

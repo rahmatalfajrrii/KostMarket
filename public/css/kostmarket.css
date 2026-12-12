@@ -1245,7 +1245,7 @@ textarea:focus {
 
 .km-stat-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 16px;
     margin-bottom: 22px;
 }
@@ -3581,5 +3581,241 @@ li {
 
     .km-dashboard-welcome p {
         font-size: 13px;
+    }
+}
+
+/* =========================================
+   DASHBOARD KHUSUS PELANGGAN
+   Tidak mengubah Dashboard Admin dan Pemilik
+========================================= */
+
+.km-customer-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+/* KARTU SAMBUTAN */
+
+.km-customer-dashboard .km-dashboard-welcome {
+    min-height: 230px;
+    margin-bottom: 0;
+    padding: 32px;
+    border: 1px solid #ead8c1;
+    border-radius: 18px;
+    background:
+        linear-gradient(110deg, #fffdf8, #f8ecd8);
+    box-shadow: 0 8px 25px rgba(81, 49, 23, 0.07);
+}
+
+.km-customer-dashboard .km-welcome-content {
+    width: 100%;
+    max-width: 650px;
+}
+
+.km-customer-dashboard .km-dashboard-label {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 30px;
+    background: #f3e4c9;
+    color: #986327;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.km-customer-dashboard .km-dashboard-welcome h1 {
+    margin: 15px 0 9px;
+    color: #59351b;
+    font-size: 28px;
+    line-height: 1.4;
+}
+
+.km-customer-dashboard .km-dashboard-welcome p {
+    margin: 0;
+    color: #79604b;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* KARTU STATISTIK */
+
+.km-customer-dashboard .km-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+    margin: 0;
+}
+
+.km-customer-dashboard .km-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+    min-height: 115px;
+    padding: 20px;
+    background: #fffefa;
+    border: 1px solid #eee5d9;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(81, 49, 23, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.km-customer-dashboard .km-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(81, 49, 23, 0.09);
+}
+
+.km-customer-dashboard .km-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    background: #f8ecd9;
+    color: #76502d;
+    font-size: 23px;
+}
+
+.km-customer-dashboard .km-stat-icon.km-rupiah {
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.km-customer-dashboard .km-stat-card span {
+    display: block;
+    margin-bottom: 6px;
+    color: #8b8178;
+    font-size: 12px;
+}
+
+.km-customer-dashboard .km-stat-card h2 {
+    margin: 0;
+    color: #59351b;
+    font-size: 22px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+/* INFORMASI SEWA DAN RIWAYAT PEMBAYARAN */
+
+.km-customer-dashboard .km-dashboard-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 0;
+}
+
+.km-customer-dashboard .km-dashboard-panel {
+    min-width: 0;
+    padding: 23px;
+    background: #fffefa;
+    border: 1px solid #eee5d9;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(81, 49, 23, 0.05);
+}
+
+.km-customer-dashboard .km-panel-heading {
+    margin-bottom: 18px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid #eee5d9;
+}
+
+.km-customer-dashboard .km-panel-heading h3 {
+    margin: 0;
+    color: #59351b;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.km-customer-dashboard .km-dashboard-panel > p {
+    margin: 12px 0;
+    color: #6f6255;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.km-customer-dashboard .km-dashboard-panel > p strong {
+    color: #59351b;
+}
+
+/* RIWAYAT PEMBAYARAN */
+
+.km-customer-dashboard .km-activity-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #eee5d9;
+}
+
+.km-customer-dashboard .km-activity-item:last-child {
+    border-bottom: none;
+}
+
+.km-customer-dashboard .km-activity-item strong {
+    color: #59351b;
+    font-size: 13px;
+}
+
+.km-customer-dashboard .km-activity-item p {
+    margin: 5px 0 0;
+    color: #93877b;
+    font-size: 11px;
+}
+
+.km-customer-dashboard .km-activity-status {
+    flex-shrink: 0;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #e8f5ee;
+    color: #27845b;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* RESPONSIVE TABLET */
+
+@media (max-width: 900px) {
+    .km-customer-dashboard .km-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .km-customer-dashboard .km-dashboard-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* RESPONSIVE HP */
+
+@media (max-width: 600px) {
+    .km-customer-dashboard .km-dashboard-welcome {
+        min-height: auto;
+        padding: 23px;
+    }
+
+    .km-customer-dashboard .km-dashboard-welcome h1 {
+        font-size: 22px;
+    }
+
+    .km-customer-dashboard .km-stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .km-customer-dashboard .km-stat-card {
+        min-height: 90px;
+        padding: 16px;
+    }
+
+    .km-customer-dashboard .km-dashboard-panel {
+        padding: 17px;
+    }
+
+    .km-customer-dashboard .km-activity-item {
+        align-items: flex-start;
     }
 }

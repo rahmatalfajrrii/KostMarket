@@ -38,45 +38,35 @@
 
         <div class="form-group">
             <label for="nama_kos">Nama Kos <span>*</span></label>
-            <input
-                type="text"
-                id="nama_kos"
-                name="nama_kos"
+            <input type="text" id="nama_kos" name="nama_kos"
                 value="{{ old('nama_kos') }}"
-                placeholder="Contoh: Kos Melati"
-                required
-            >
+                placeholder="Contoh: Kos Melati" required>
         </div>
 
         <div class="form-group">
             <label for="alamat">Alamat Kos</label>
-            <textarea
-                id="alamat"
-                name="alamat"
-                rows="3"
-                placeholder="Masukkan alamat lengkap kos"
-            >{{ old('alamat') }}</textarea>
+            <textarea id="alamat" name="alamat" rows="3"
+                placeholder="Masukkan alamat lengkap kos">{{ old('alamat') }}</textarea>
         </div>
 
         <div class="form-group">
             <label for="deskripsi">Deskripsi Kos</label>
-            <textarea
-                id="deskripsi"
-                name="deskripsi"
-                rows="4"
-                placeholder="Jelaskan fasilitas dan informasi kos"
-            >{{ old('deskripsi') }}</textarea>
+            <textarea id="deskripsi" name="deskripsi" rows="4"
+                placeholder="Jelaskan fasilitas dan informasi kos">{{ old('deskripsi') }}</textarea>
         </div>
 
         <div class="form-group">
             <label for="foto">Foto Kos</label>
-            <input
-                type="file"
-                id="foto"
-                name="foto"
-                accept="image/jpeg,image/png,image/webp"
-            >
-            <small>Format JPG, JPEG, PNG, atau WEBP. Maksimal 2 MB.</small>
+            <input type="file" id="foto" name="foto"
+                accept="image/jpeg,image/png,image/webp">
+            <small>Foto bangunan atau interior kos. Maksimal 2 MB.</small>
+        </div>
+
+        <div class="form-group">
+            <label for="logo_kos">Logo Kos</label>
+            <input type="file" id="logo_kos" name="logo_kos"
+                accept="image/jpeg,image/png,image/webp">
+            <small>Logo khusus identitas kos. Maksimal 2 MB.</small>
         </div>
 
         <div class="km-form-actions">
@@ -85,7 +75,6 @@
         </div>
 
     </form>
-
 </div>
 
 @endsection

@@ -6,6 +6,7 @@ use App\Models\Kos;
 use App\Services\KamarStatusService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Auth;
 
 class KosController extends Controller
@@ -74,11 +75,13 @@ class KosController extends Controller
             'alamat' => 'nullable|string',
             'deskripsi' => 'nullable|string',
             'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'logo_kos' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
-        if ($request->hasFile('foto')) {
-            $validated['foto'] = $request->file('foto')
-                ->store('kos', 'public');
+        foreach (['foto', 'logo_kos'] as $field) {
+            if ($request->hasFile($field)) {
+                $validated[$field] = $this->storePublicKosImage($request, $field);
+            }
         }
 
         $validated['user_id'] = Auth::id();
@@ -116,15 +119,14 @@ class KosController extends Controller
             'alamat' => 'nullable|string',
             'deskripsi' => 'nullable|string',
             'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'logo_kos' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
-        if ($request->hasFile('foto')) {
-            if ($kos->foto) {
-                Storage::disk('public')->delete($kos->foto);
+        foreach (['foto', 'logo_kos'] as $field) {
+            if ($request->hasFile($field)) {
+                $this->deletePublicKosImage($kos->{$field});
+                $validated[$field] = $this->storePublicKosImage($request, $field);
             }
-
-            $validated['foto'] = $request->file('foto')
-                ->store('kos', 'public');
         }
 
         $kos->update($validated);
@@ -146,9 +148,8 @@ class KosController extends Controller
             );
         }
 
-        if ($kos->foto) {
-            Storage::disk('public')->delete($kos->foto);
-        }
+        $this->deletePublicKosImage($kos->foto);
+        $this->deletePublicKosImage($kos->logo_kos);
 
         $kos->delete();
 
@@ -156,4 +157,31 @@ class KosController extends Controller
             ->route('kos.index')
             ->with('success', 'Data kos berhasil dihapus.');
     }
+    /** Simpan gambar langsung di public/storage agar dapat diakses pada hosting tanpa symlink. */
+    private function storePublicKosImage(Request $request, string $field): string
+    {
+        $directory = public_path('storage/kos');
+        if (!is_dir($directory)) {
+            mkdir($directory, 0755, true);
+        }
+
+        $file = $request->file($field);
+        $filename = Str::uuid() . '.' . strtolower($file->getClientOriginalExtension());
+        $file->move($directory, $filename);
+
+        return 'kos/' . $filename;
+    }
+
+    private function deletePublicKosImage(?string $path): void
+    {
+        if (!$path || !str_starts_with($path, 'kos/')) {
+            return;
+        }
+
+        $fullPath = public_path('storage/' . $path);
+        if (is_file($fullPath)) {
+            @unlink($fullPath);
+        }
+    }
+
 }

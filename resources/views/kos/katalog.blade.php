@@ -8,8 +8,8 @@
 
     <style>
         /* =========================================
-       KOSTMARKET - KATALOG KOS
-    ========================================= */
+               KOSTMARKET - KATALOG KOS
+            ========================================= */
 
         .km-store-page {
             --km-brown: #633719;
@@ -608,6 +608,33 @@
                 padding: 0 11px;
             }
         }
+
+
+        /* Logo identitas setiap kos */
+        .km-store-kos-identity {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 11px;
+            min-width: 0;
+        }
+
+        .km-store-kos-identity h3 {
+            margin: 0;
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .km-store-kos-logo {
+            width: 43px;
+            height: 43px;
+            flex: 0 0 43px;
+            object-fit: contain;
+            padding: 4px;
+            background: #fbf5e9;
+            border: 1px solid #eee5d9;
+            border-radius: 10px;
+        }
     </style>
 
 
@@ -727,7 +754,18 @@
                             </span>
                         </div>
 
-                        <h3>{{ $item->nama_kos }}</h3>
+
+                        <div class="km-store-kos-identity">
+
+                            @if ($item->logo_kos)
+                                <img src="{{ asset('storage/' . $item->logo_kos) }}" alt="Logo {{ $item->nama_kos }}"
+                                    class="km-store-kos-logo" loading="lazy">
+                            @endif
+
+                            <h3>{{ $item->nama_kos }}</h3>
+
+                        </div>
+
 
                         <div class="km-store-address">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"

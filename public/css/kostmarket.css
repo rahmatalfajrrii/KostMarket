@@ -5566,3 +5566,129 @@ body.km-modal-open {
         background: transparent;
     }
 }
+
+
+/* =========================================
+   PERBAIKAN SIDEBAR MOBILE KOSTMARKET
+   Desktop tetap menggunakan desain lama
+========================================= */
+
+.km-sidebar-overlay {
+    display: none;
+}
+
+@media (max-width: 768px) {
+
+    .km-shell {
+        display: flex;
+        flex-direction: row !important;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    .km-sidebar {
+        position: fixed !important;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 1001;
+
+        width: 290px !important;
+        min-width: 290px !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+
+        transform: translateX(-105%);
+        transition: transform .3s ease;
+    }
+
+    .km-shell.km-mobile-sidebar-open .km-sidebar {
+        transform: translateX(0);
+    }
+
+    .km-sidebar-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+
+        background: rgba(30, 20, 12, .55);
+
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity .3s ease, visibility .3s ease;
+    }
+
+    .km-shell.km-mobile-sidebar-open .km-sidebar-overlay {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .km-main {
+        width: 100%;
+        min-width: 0;
+        flex: 1 1 100%;
+    }
+
+    .km-content {
+        width: 100%;
+        min-width: 0;
+        padding: 16px;
+    }
+
+    .km-topbar {
+        width: 100%;
+        min-width: 0;
+        padding: 12px 14px;
+    }
+
+    .km-topbar-heading {
+        min-width: 0;
+    }
+
+    .km-topbar-page {
+        min-width: 0;
+    }
+
+    .km-topbar-page h3 {
+        overflow-wrap: anywhere;
+    }
+
+    body {
+        overflow-x: hidden;
+    }
+}
+
+/* HP kecil */
+@media (max-width: 480px) {
+
+    .km-content {
+        padding: 12px;
+    }
+
+    .km-topbar {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .km-topbar-actions {
+        gap: 6px;
+    }
+
+    .km-sidebar {
+        width: min(290px, 85vw) !important;
+        min-width: min(290px, 85vw) !important;
+    }
+}
+
+/* Menghormati pengaturan animasi perangkat */
+@media (prefers-reduced-motion: reduce) {
+
+    .km-sidebar,
+    .km-sidebar-overlay {
+        transition: none !important;
+    }
+}

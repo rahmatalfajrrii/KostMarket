@@ -23,6 +23,7 @@
 <body>
 
     <div class="km-shell">
+        <div class="km-sidebar-overlay" id="kmSidebarOverlay"></div>
 
         <!-- SIDEBAR -->
         <aside class="km-sidebar">
@@ -560,7 +561,84 @@
 
         });
 
-        const shell = document.querySelector('.km-shell');
+
+        document.addEventListener('DOMContentLoaded', function() {
+
+            const shell = document.querySelector('.km-shell');
+            const toggle = document.getElementById('kmSidebarToggle');
+            const overlay = document.getElementById('kmSidebarOverlay');
+
+            if (!shell || !toggle || !overlay) return;
+
+            function bukaSidebar() {
+                shell.classList.add('km-mobile-sidebar-open');
+                toggle.setAttribute('aria-expanded', 'true');
+            }
+
+            function tutupSidebar() {
+                shell.classList.remove('km-mobile-sidebar-open');
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+
+            toggle.addEventListener('click', function() {
+
+                if (window.innerWidth <= 768) {
+
+                    if (shell.classList.contains('km-mobile-sidebar-open')) {
+                        tutupSidebar();
+                    } else {
+                        bukaSidebar();
+                    }
+
+                } else {
+
+                    const isCollapsed =
+                        shell.classList.toggle('sidebar-collapsed');
+
+                    toggle.setAttribute(
+                        'aria-expanded',
+                        String(!isCollapsed)
+                    );
+
+                    toggle.setAttribute(
+                        'aria-label',
+                        isCollapsed ? 'Buka sidebar' : 'Tutup sidebar'
+                    );
+
+                    setTimeout(function() {
+                        window.dispatchEvent(new Event('resize'));
+                    }, 400);
+
+                }
+
+            });
+
+            overlay.addEventListener('click', tutupSidebar);
+
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape') {
+                    tutupSidebar();
+                }
+            });
+
+            // Tutup drawer setelah pengguna memilih menu
+            document.querySelectorAll('.km-nav a').forEach(function(link) {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth <= 768) {
+                        tutupSidebar();
+                    }
+                });
+            });
+
+            // Jika ukuran layar berubah ke desktop
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    tutupSidebar();
+                }
+            });
+
+        });
+
         const toggle = document.getElementById('kmSidebarToggle');
 
         if (shell && toggle) {
@@ -587,6 +665,38 @@
             });
         }
     </script>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            const profileDropdown = document.querySelector('.km-profile-dropdown');
+
+            if (profileDropdown) {
+
+                // Tutup profil ketika pengguna menekan area di luar popup
+                document.addEventListener('click', function(event) {
+
+                    if (!profileDropdown.contains(event.target)) {
+                        profileDropdown.removeAttribute('open');
+                    }
+
+                });
+
+                // Tutup profil menggunakan tombol Escape
+                document.addEventListener('keydown', function(event) {
+
+                    if (event.key === 'Escape') {
+                        profileDropdown.removeAttribute('open');
+                    }
+
+                });
+
+            }
+
+        });
+    </script>
+
 
 </body>
 

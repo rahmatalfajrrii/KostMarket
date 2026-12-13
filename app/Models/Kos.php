@@ -16,6 +16,7 @@ class Kos extends Model
         'alamat',
         'deskripsi',
         'foto',
+        'logo_kos',
     ];
 
     // Relasi ke pemilik kos

@@ -32,7 +32,7 @@
         <form method="POST" action="{{ route('pemesanans.store') }}">
             @csrf
 
-            {{-- Customer hanya dipilih oleh admin --}}
+            {{-- CUSTOMER --}}
             @if (Auth::user()->role === 'admin')
                 <div class="km-form-group">
                     <label for="customer_id">Customer</label>
@@ -62,7 +62,7 @@
                 </div>
             @endif
 
-            {{-- Pilihan kamar --}}
+            {{-- PILIH KAMAR --}}
             <div class="km-form-group">
                 <label for="kamar_id">Kamar</label>
 
@@ -72,13 +72,13 @@
                     @foreach ($kamars as $kamar)
                         <option
                             value="{{ $kamar->id }}"
-                            data-harga="{{ $kamar->harga }}"
-                            data-tipe-sewa="{{ $kamar->tipe_sewa }}"
+                            data-harga-harian="{{ $kamar->harga_harian }}"
+                            data-harga-mingguan="{{ $kamar->harga_mingguan }}"
+                            data-harga-bulanan="{{ $kamar->harga_bulanan }}"
                             @selected(old('kamar_id', $kamarTerpilihId ?? '') == $kamar->id)
                         >
                             {{ $kamar->nomor_kamar }} -
                             {{ $kamar->tipe_kamar }}
-                            (Rp{{ number_format($kamar->harga, 0, ',', '.') }}/{{ $kamar->tipe_sewa === 'bulanan' ? 'bulan' : 'hari' }})
                         </option>
                     @endforeach
                 </select>
@@ -88,7 +88,32 @@
                 @enderror
             </div>
 
-            {{-- Tanggal masuk --}}
+            {{-- JENIS SEWA --}}
+            <div class="km-form-group">
+                <label for="tipe_sewa">Jenis Sewa</label>
+
+                <select name="tipe_sewa" id="tipe_sewa" required>
+                    <option value="">-- Pilih Jenis Sewa --</option>
+
+                    <option value="harian" @selected(old('tipe_sewa') == 'harian')>
+                        Harian
+                    </option>
+
+                    <option value="mingguan" @selected(old('tipe_sewa') == 'mingguan')>
+                        Mingguan
+                    </option>
+
+                    <option value="bulanan" @selected(old('tipe_sewa') == 'bulanan')>
+                        Bulanan
+                    </option>
+                </select>
+
+                @error('tipe_sewa')
+                    <span class="km-field-error">{{ $message }}</span>
+                @enderror
+            </div>
+
+            {{-- TANGGAL MASUK --}}
             <div class="km-form-group">
                 <label for="tanggal_masuk">Tanggal Masuk</label>
 
@@ -106,7 +131,7 @@
                 @enderror
             </div>
 
-            {{-- Tanggal keluar --}}
+            {{-- TANGGAL KELUAR --}}
             <div class="km-form-group">
                 <label for="tanggal_keluar">Tanggal Keluar</label>
 
@@ -124,7 +149,7 @@
                 @enderror
             </div>
 
-            {{-- Catatan --}}
+            {{-- CATATAN --}}
             <div class="km-form-group">
                 <label for="catatan">Catatan</label>
 
@@ -139,11 +164,12 @@
                 @enderror
             </div>
 
-            {{-- Rincian harga --}}
+            {{-- RINCIAN HARGA --}}
             <div style="background:#f8f3eb;padding:18px;border-radius:10px;margin-top:20px;">
                 <strong style="color:#795b3c;">Rincian Perhitungan</strong>
 
                 <div style="margin-top:12px;color:#806f5d;font-size:14px;line-height:1.9;">
+
                     <div>
                         Jenis tarif:
                         <strong id="jenisTarif">-</strong>
@@ -170,14 +196,14 @@
                 </div>
 
                 <p style="margin-top:10px;color:#806f5d;font-size:12px;">
-                    Estimasi dihitung otomatis berdasarkan jenis tarif dan
-                    tanggal sewa. Total akhir akan dihitung ulang oleh sistem
-                    saat pemesanan disimpan.
+                    Estimasi dihitung berdasarkan tarif dan tanggal sewa.
+                    Total akhir akan dihitung ulang oleh sistem saat pemesanan disimpan.
                 </p>
             </div>
 
             <div class="km-form-divider"></div>
 
+            {{-- TOMBOL --}}
             <div class="km-form-buttons">
                 <button type="submit" class="km-save-btn">
                     Simpan Pemesanan
@@ -193,7 +219,9 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
+
             const kamarSelect = document.getElementById('kamar_id');
+            const tipeSewa = document.getElementById('tipe_sewa');
             const tanggalMasuk = document.getElementById('tanggal_masuk');
             const tanggalKeluar = document.getElementById('tanggal_keluar');
 
@@ -213,6 +241,10 @@
                 return new Date(Date.UTC(tahun, bulan - 1, hari));
             }
 
+            function hitungHari(awal, akhir) {
+                return Math.round((akhir - awal) / 86400000);
+            }
+
             function tambahBulanNoOverflow(tanggal) {
                 const hasil = new Date(tanggal);
                 const hariAsli = hasil.getUTCDate();
@@ -229,10 +261,6 @@
                 hasil.setUTCDate(Math.min(hariAsli, hariTerakhir));
 
                 return hasil;
-            }
-
-            function hitungHari(awal, akhir) {
-                return Math.round((akhir - awal) / 86400000);
             }
 
             function hitungTotalBulanan(harga, masuk, keluar) {
@@ -256,35 +284,53 @@
                     0
                 )).getUTCDate();
 
-                const total = (jumlahBulan * harga) +
-                    (sisaHari / jumlahHariDalamBulan * harga);
-
                 return {
-                    total: total,
+                    total: (jumlahBulan * harga) +
+                        (sisaHari / jumlahHariDalamBulan * harga),
+
                     keterangan: jumlahBulan + ' bulan' +
                         (sisaHari > 0 ? ' + ' + sisaHari + ' hari' : '')
                 };
             }
 
+            function resetPerhitungan() {
+                jenisTarif.textContent = '-';
+                hargaKamar.textContent = '-';
+                durasiSewa.textContent = '-';
+                totalHarga.textContent = 'Rp0';
+            }
+
             function perbaruiPerhitungan() {
+
                 const pilihan = kamarSelect.options[kamarSelect.selectedIndex];
 
                 if (!pilihan || !pilihan.value) {
-                    jenisTarif.textContent = '-';
-                    hargaKamar.textContent = '-';
-                    durasiSewa.textContent = '-';
-                    totalHarga.textContent = 'Rp0';
+                    resetPerhitungan();
                     return;
                 }
 
-                const harga = Number(pilihan.dataset.harga);
-                const tipe = pilihan.dataset.tipeSewa;
+                const tipe = tipeSewa.value;
+
+                if (!tipe) {
+                    resetPerhitungan();
+                    return;
+                }
+
+                let harga = 0;
+
+                if (tipe === 'harian') {
+                    harga = Number(pilihan.dataset.hargaHarian);
+                } else if (tipe === 'mingguan') {
+                    harga = Number(pilihan.dataset.hargaMingguan);
+                } else if (tipe === 'bulanan') {
+                    harga = Number(pilihan.dataset.hargaBulanan);
+                }
 
                 jenisTarif.textContent =
-                    tipe === 'bulanan' ? 'Bulanan' : 'Harian';
+                    tipe.charAt(0).toUpperCase() + tipe.slice(1);
 
                 hargaKamar.textContent = formatRupiah(harga) +
-                    (tipe === 'bulanan' ? ' / bulan' : ' / hari');
+                    ' / ' + (tipe === 'harian' ? 'hari' : tipe === 'mingguan' ? 'minggu' : 'bulan');
 
                 const masuk = parseTanggal(tanggalMasuk.value);
                 const keluar = parseTanggal(tanggalKeluar.value);
@@ -298,18 +344,30 @@
                 const jumlahHari = hitungHari(masuk, keluar);
                 let total = 0;
 
-                if (tipe === 'bulanan') {
-                    const hasil = hitungTotalBulanan(
-                        harga,
-                        masuk,
-                        keluar
-                    );
+                if (tipe === 'harian') {
+
+                    total = harga * jumlahHari;
+                    durasiSewa.textContent = jumlahHari + ' hari';
+
+                } else if (tipe === 'mingguan') {
+
+                    const jumlahMinggu = Math.floor(jumlahHari / 7);
+                    const sisaHari = jumlahHari % 7;
+
+                    const hargaHarian = Number(pilihan.dataset.hargaHarian);
+
+                    total = (jumlahMinggu * harga) +
+                        (sisaHari * hargaHarian);
+
+                    durasiSewa.textContent = jumlahMinggu + ' minggu' +
+                        (sisaHari > 0 ? ' + ' + sisaHari + ' hari' : '');
+
+                } else if (tipe === 'bulanan') {
+
+                    const hasil = hitungTotalBulanan(harga, masuk, keluar);
 
                     total = hasil.total;
                     durasiSewa.textContent = hasil.keterangan;
-                } else {
-                    total = harga * jumlahHari;
-                    durasiSewa.textContent = jumlahHari + ' hari';
                 }
 
                 totalHarga.textContent = formatRupiah(total);
@@ -328,15 +386,9 @@
                 perbaruiPerhitungan();
             });
 
-            tanggalKeluar.addEventListener(
-                'change',
-                perbaruiPerhitungan
-            );
-
-            kamarSelect.addEventListener(
-                'change',
-                perbaruiPerhitungan
-            );
+            tanggalKeluar.addEventListener('change', perbaruiPerhitungan);
+            kamarSelect.addEventListener('change', perbaruiPerhitungan);
+            tipeSewa.addEventListener('change', perbaruiPerhitungan);
 
             perbaruiPerhitungan();
         });

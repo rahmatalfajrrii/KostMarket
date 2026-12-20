@@ -9,14 +9,19 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Kamar extends Model
 {
+    
     protected $fillable = [
         'nomor_kamar',
         'tipe_kamar',
         'tipe_sewa',
         'harga',
+        'harga_harian',
+        'harga_mingguan',
+        'harga_bulanan',
         'status',
         'deskripsi',
     ];
+
 
     public function pemesanans(): HasMany
     {

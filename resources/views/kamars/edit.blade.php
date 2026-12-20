@@ -30,7 +30,8 @@
             {{-- NOMOR KAMAR --}}
             <div class="km-form-group">
                 <label>Nomor Kamar</label>
-                <input type="text" name="nomor_kamar" value="{{ old('nomor_kamar', $kamar->nomor_kamar) }}"
+                <input type="text" name="nomor_kamar"
+                    value="{{ old('nomor_kamar', $kamar->nomor_kamar) }}"
                     placeholder="Contoh: KM-01" required>
 
                 @error('nomor_kamar')
@@ -41,7 +42,8 @@
             {{-- TIPE KAMAR --}}
             <div class="km-form-group">
                 <label>Tipe Kamar</label>
-                <input type="text" name="tipe_kamar" value="{{ old('tipe_kamar', $kamar->tipe_kamar) }}"
+                <input type="text" name="tipe_kamar"
+                    value="{{ old('tipe_kamar', $kamar->tipe_kamar) }}"
                     placeholder="Contoh: Standar, Deluxe, VIP" required>
 
                 @error('tipe_kamar')
@@ -49,33 +51,53 @@
                 @enderror
             </div>
 
-
+            {{-- HARGA SEWA PER HARI --}}
             <div class="km-form-group">
-                <label for="tipe_sewa">Jenis Tarif Sewa</label>
+                <label for="harga_harian">Harga Sewa per Hari (Rp)</label>
 
-                <select name="tipe_sewa" id="tipe_sewa" required>
-                    <option value="harian" {{ old('tipe_sewa', $kamar->tipe_sewa) == 'harian' ? 'selected' : '' }}>
-                        Harian
-                    </option>
+                <input type="number"
+                    name="harga_harian"
+                    id="harga_harian"
+                    value="{{ old('harga_harian', $kamar->harga_harian) }}"
+                    min="0"
+                    placeholder="Contoh: 50000"
+                    required>
 
-                    <option value="bulanan" {{ old('tipe_sewa', $kamar->tipe_sewa) == 'bulanan' ? 'selected' : '' }}>
-                        Bulanan
-                    </option>
-                </select>
-
-                @error('tipe_sewa')
+                @error('harga_harian')
                     <span class="km-field-error">{{ $message }}</span>
                 @enderror
             </div>
 
-
-            {{-- HARGA --}}
+            {{-- HARGA SEWA PER MINGGU --}}
             <div class="km-form-group">
-                <label>Harga Kamar (Rp)</label>
-                <input type="number" name="harga" value="{{ old('harga', $kamar->harga) }}" min="0"
-                    placeholder="Masukkan harga kamar" required>
+                <label for="harga_mingguan">Harga Sewa per Minggu (Rp)</label>
 
-                @error('harga')
+                <input type="number"
+                    name="harga_mingguan"
+                    id="harga_mingguan"
+                    value="{{ old('harga_mingguan', $kamar->harga_mingguan) }}"
+                    min="0"
+                    placeholder="Contoh: 250000"
+                    required>
+
+                @error('harga_mingguan')
+                    <span class="km-field-error">{{ $message }}</span>
+                @enderror
+            </div>
+
+            {{-- HARGA SEWA PER BULAN --}}
+            <div class="km-form-group">
+                <label for="harga_bulanan">Harga Sewa per Bulan (Rp)</label>
+
+                <input type="number"
+                    name="harga_bulanan"
+                    id="harga_bulanan"
+                    value="{{ old('harga_bulanan', $kamar->harga_bulanan) }}"
+                    min="0"
+                    placeholder="Contoh: 1200000"
+                    required>
+
+                @error('harga_bulanan')
                     <span class="km-field-error">{{ $message }}</span>
                 @enderror
             </div>
@@ -103,7 +125,8 @@
             <div class="km-form-group">
                 <label>Deskripsi Kamar</label>
 
-                <textarea name="deskripsi" placeholder="Tuliskan deskripsi kamar...">{{ old('deskripsi', $kamar->deskripsi) }}</textarea>
+                <textarea name="deskripsi"
+                    placeholder="Tuliskan deskripsi kamar...">{{ old('deskripsi', $kamar->deskripsi) }}</textarea>
 
                 @error('deskripsi')
                     <span class="km-field-error">{{ $message }}</span>
@@ -113,7 +136,6 @@
             {{-- FASILITAS KAMAR --}}
             @php
                 $selectedFasilitas = old('fasilitas', $kamar->fasilitas->pluck('id')->all());
-
                 $selectedFasilitas = array_map('strval', (array) $selectedFasilitas);
             @endphp
 
@@ -128,8 +150,11 @@
                     @forelse ($fasilitas as $item)
                         <label class="km-fasilitas-item" for="fasilitas_{{ $item->id }}">
 
-                            <input type="checkbox" name="fasilitas[]" id="fasilitas_{{ $item->id }}"
-                                value="{{ $item->id }}" @checked(in_array((string) $item->id, $selectedFasilitas))>
+                            <input type="checkbox"
+                                name="fasilitas[]"
+                                id="fasilitas_{{ $item->id }}"
+                                value="{{ $item->id }}"
+                                @checked(in_array((string) $item->id, $selectedFasilitas))>
 
                             <span>{{ $item->nama_fasilitas }}</span>
 
@@ -155,7 +180,10 @@
             <div class="km-form-group">
                 <label>Tambah Foto Kamar</label>
 
-                <input type="file" name="fotos[]" accept="image/jpeg,image/png,image/webp" multiple>
+                <input type="file"
+                    name="fotos[]"
+                    accept="image/jpeg,image/png,image/webp"
+                    multiple>
 
                 <small>
                     Foto lama tetap tersimpan.
@@ -181,10 +209,13 @@
                     @forelse ($kamar->fotos as $foto)
                         <div class="km-existing-photo">
 
-                            <img src="{{ asset('storage/' . $foto->path) }}" alt="Foto {{ $kamar->nomor_kamar }}">
+                            <img src="{{ asset('storage/' . $foto->path) }}"
+                                alt="Foto {{ $kamar->nomor_kamar }}">
 
                             <label class="km-delete-photo">
-                                <input type="checkbox" name="hapus_foto[]" value="{{ $foto->id }}">
+                                <input type="checkbox"
+                                    name="hapus_foto[]"
+                                    value="{{ $foto->id }}">
 
                                 Hapus foto ini
                             </label>
@@ -220,7 +251,6 @@
 
 @push('styles')
     <style>
-        /* Tata letak checkbox fasilitas */
         .km-fasilitas-list {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));

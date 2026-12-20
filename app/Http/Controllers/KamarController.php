@@ -119,8 +119,9 @@ class KamarController extends Controller
 
             'nomor_kamar' => 'required|string|max:255|unique:kamars,nomor_kamar',
             'tipe_kamar' => 'required|string|max:255',
-            'tipe_sewa' => 'required|in:harian,bulanan',
-            'harga' => 'required|numeric|min:0',
+            'harga_harian' => 'required|numeric|min:0',
+            'harga_mingguan' => 'required|numeric|min:0',
+            'harga_bulanan' => 'required|numeric|min:0',
             'status' => 'required|string|max:255',
             'deskripsi' => 'nullable|string',
 
@@ -140,6 +141,9 @@ class KamarController extends Controller
                 ->firstOrFail();
         }
 
+        // Menjaga kompatibilitas dengan kolom harga lama.
+        $validated['harga'] = $validated['harga_harian'];
+        $validated['tipe_sewa'] = 'harian';
         $pilihanFasilitas = $validated['fasilitas'] ?? [];
         $fotoUploads = $validated['fotos'] ?? [];
 
@@ -220,8 +224,9 @@ class KamarController extends Controller
         $validated = $request->validate([
             'nomor_kamar' => 'required|string|max:255|unique:kamars,nomor_kamar,' . $kamar->id,
             'tipe_kamar' => 'required|string|max:255',
-            'tipe_sewa' => 'required|in:harian,bulanan',
-            'harga' => 'required|numeric|min:0',
+            'harga_harian' => 'required|numeric|min:0',
+            'harga_mingguan' => 'required|numeric|min:0',
+            'harga_bulanan' => 'required|numeric|min:0',
             'status' => 'required|string|max:255',
             'deskripsi' => 'nullable|string',
 
@@ -235,6 +240,9 @@ class KamarController extends Controller
             'hapus_foto.*' => 'integer',
         ]);
 
+        // Menjaga kompatibilitas dengan kolom harga lama.
+        $validated['harga'] = $validated['harga_harian'];
+        $validated['tipe_sewa'] = 'harian';
         $pilihanFasilitas = $validated['fasilitas'] ?? [];
         $fotoUploads = $validated['fotos'] ?? [];
         $hapusFoto = $validated['hapus_foto'] ?? [];

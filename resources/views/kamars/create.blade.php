@@ -36,7 +36,8 @@
                     <option value="">-- Pilih Kos --</option>
 
                     @foreach ($kos as $item)
-                        <option value="{{ $item->id }}" {{ old('kos_id', $kosTerpilihId ?? '') == $item->id ? 'selected' : '' }}>
+                        <option value="{{ $item->id }}"
+                            {{ old('kos_id', $kosTerpilihId ?? '') == $item->id ? 'selected' : '' }}>
                             {{ $item->nama_kos }}
                         </option>
                     @endforeach
@@ -50,7 +51,11 @@
             {{-- NOMOR KAMAR --}}
             <div class="km-form-group">
                 <label>Nomor Kamar</label>
-                <input type="text" name="nomor_kamar" value="{{ old('nomor_kamar') }}" placeholder="Contoh: KM-03"
+
+                <input type="text"
+                    name="nomor_kamar"
+                    value="{{ old('nomor_kamar') }}"
+                    placeholder="Contoh: KM-03"
                     required>
 
                 @error('nomor_kamar')
@@ -61,55 +66,73 @@
             {{-- TIPE KAMAR --}}
             <div class="km-form-group">
                 <label>Tipe Kamar</label>
-                <input type="text" name="tipe_kamar" value="{{ old('tipe_kamar') }}"
-                    placeholder="Contoh: Standar, Deluxe, VIP" required>
+
+                <input type="text"
+                    name="tipe_kamar"
+                    value="{{ old('tipe_kamar') }}"
+                    placeholder="Contoh: Standar, Deluxe, VIP"
+                    required>
 
                 @error('tipe_kamar')
                     <span class="km-field-error">{{ $message }}</span>
                 @enderror
             </div>
 
-
+            {{-- HARGA SEWA PER HARI --}}
             <div class="km-form-group">
-                <label for="tipe_sewa">Jenis Tarif Sewa</label>
+                <label for="harga_harian">Harga Sewa per Hari (Rp)</label>
 
-                <select name="tipe_sewa" id="tipe_sewa" required>
-                    <option value="">-- Pilih Jenis Tarif --</option>
+                <input type="number"
+                    name="harga_harian"
+                    id="harga_harian"
+                    value="{{ old('harga_harian') }}"
+                    min="0"
+                    placeholder="Contoh: 50000"
+                    required>
 
-                    <option value="harian" {{ old('tipe_sewa', 'harian') == 'harian' ? 'selected' : '' }}>
-                        Harian
-                    </option>
-
-                    <option value="bulanan" {{ old('tipe_sewa') == 'bulanan' ? 'selected' : '' }}>
-                        Bulanan
-                    </option>
-                </select>
-
-                @error('tipe_sewa')
+                @error('harga_harian')
                     <span class="km-field-error">{{ $message }}</span>
                 @enderror
             </div>
 
-
-            {{-- HARGA --}}
-
+            {{-- HARGA SEWA PER MINGGU --}}
             <div class="km-form-group">
-                <label for="harga" id="label-harga">
-                    Harga Kamar (Rp / hari)
-                </label>
+                <label for="harga_mingguan">Harga Sewa per Minggu (Rp)</label>
 
-                <input type="number" name="harga" id="harga" value="{{ old('harga') }}" min="0"
-                    placeholder="Contoh: 50000" required>
+                <input type="number"
+                    name="harga_mingguan"
+                    id="harga_mingguan"
+                    value="{{ old('harga_mingguan') }}"
+                    min="0"
+                    placeholder="Contoh: 250000"
+                    required>
 
-                @error('harga')
+                @error('harga_mingguan')
                     <span class="km-field-error">{{ $message }}</span>
                 @enderror
             </div>
 
+            {{-- HARGA SEWA PER BULAN --}}
+            <div class="km-form-group">
+                <label for="harga_bulanan">Harga Sewa per Bulan (Rp)</label>
+
+                <input type="number"
+                    name="harga_bulanan"
+                    id="harga_bulanan"
+                    value="{{ old('harga_bulanan') }}"
+                    min="0"
+                    placeholder="Contoh: 1200000"
+                    required>
+
+                @error('harga_bulanan')
+                    <span class="km-field-error">{{ $message }}</span>
+                @enderror
+            </div>
 
             {{-- STATUS --}}
             <div class="km-form-group">
                 <label>Status Kamar</label>
+
                 <select name="status" required>
                     <option value="">-- Pilih Status --</option>
 
@@ -130,7 +153,9 @@
             {{-- DESKRIPSI --}}
             <div class="km-form-group">
                 <label>Deskripsi Kamar</label>
-                <textarea name="deskripsi" placeholder="Tuliskan deskripsi kamar...">{{ old('deskripsi') }}</textarea>
+
+                <textarea name="deskripsi"
+                    placeholder="Tuliskan deskripsi kamar...">{{ old('deskripsi') }}</textarea>
 
                 @error('deskripsi')
                     <span class="km-field-error">{{ $message }}</span>
@@ -145,7 +170,9 @@
                 <div class="km-facility-list">
                     @forelse($fasilitas as $item)
                         <label class="km-facility-option">
-                            <input type="checkbox" name="fasilitas[]" value="{{ $item->id }}"
+                            <input type="checkbox"
+                                name="fasilitas[]"
+                                value="{{ $item->id }}"
                                 {{ in_array($item->id, old('fasilitas', [])) ? 'checked' : '' }}>
 
                             <span>{{ $item->nama_fasilitas }}</span>
@@ -168,7 +195,10 @@
             <div class="km-form-group">
                 <label>Foto Kamar</label>
 
-                <input type="file" name="fotos[]" accept="image/jpeg,image/png,image/webp" multiple>
+                <input type="file"
+                    name="fotos[]"
+                    accept="image/jpeg,image/png,image/webp"
+                    multiple>
 
                 <small>
                     Pilih beberapa foto sekaligus. Format JPG, PNG, atau WEBP,
@@ -201,26 +231,4 @@
 
     </div>
 
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const tipeSewa = document.getElementById('tipe_sewa');
-            const labelHarga = document.getElementById('label-harga');
-            const inputHarga = document.getElementById('harga');
-
-            function updateLabelHarga() {
-                if (tipeSewa.value === 'bulanan') {
-                    labelHarga.textContent = 'Harga Kamar (Rp / bulan)';
-                    inputHarga.placeholder = 'Contoh: 1200000';
-                } else {
-                    labelHarga.textContent = 'Harga Kamar (Rp / hari)';
-                    inputHarga.placeholder = 'Contoh: 50000';
-                }
-            }
-
-            tipeSewa.addEventListener('change', updateLabelHarga);
-
-            updateLabelHarga();
-        });
-    </script>
 @endsection
